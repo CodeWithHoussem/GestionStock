@@ -1,0 +1,106 @@
+.demo-app {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+  }
+  .demo-app-sidebar {
+    flex: 0 1 calc(19.666667% - var(--bs-gutter-x));
+    padding: 10px;
+    background-color: #f1f1f1;
+    border-radius: 5px;
+  }
+
+  .demo-app-sidebar-section {
+    margin-bottom: 20px;
+  }
+  .demo-app-main {
+    flex-grow: 1;
+    padding: 10px;
+    background-color: #ffffff;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  :host ::ng-deep .fc-button {
+    background-color: #fff !important;
+    border: 1px solid #eee !important;
+    color: #7e869d !important;
+    border-radius: 5px !important;
+    margin-right: 8px !important;
+  }
+  :host ::ng-deep .fc .fc-button-primary:disabled {
+    color: #fff !important;
+    background-color: #6777ef !important;
+    border-color: #6777ef !important;
+    cursor: pointer;
+  }
+  :host ::ng-deep .fc-button-primary:not(:disabled).fc-button-active{
+    color: #fff !important;
+    background-color: #6777ef !important;
+    border-color: #6777ef !important;
+    border: none;
+  }
+  :host ::ng-deep .fc .fc-button-group{
+    flex-wrap: wrap;
+  }
+  :host ::ng-deep .fc .fc-toolbar {
+    flex-wrap: wrap;
+  }
+  .modal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 2;
+  }
+  
+  .modal-content {
+    background-color: white;
+    border-radius: 8px;
+    width: 400px;
+    max-height: 150vh; /* Optional: Ensures the modal content doesn’t exceed 80% of viewport height */
+    overflow: hidden; /* Hides any overflow content from `.scroll-container` */
+}
+
+.modal-content .scroll-container {
+    max-height: 500px; /* Set the desired max height for scrolling */
+    overflow-y: auto;  /* Enables vertical scrolling */
+    padding: 10px;     /* Optional: Adds padding inside the scrollable area */
+}
+  .modal-content h3{
+    padding: 5px 15px;
+    text-align: left;
+    border-bottom: 1px solid;
+    border-color: #523f690f;
+    font-size: 14px;
+  }
+  input ,textarea{
+    width: 95%;           /* Sets the width of the input field to 95% of its parent container */
+    margin-bottom: 20px;  /* Adds a bottom margin of 20 pixels to create space below the input field */
+}
+  :host ::ng-deep .fc-view>table th {
+    border-color: #ddd;
+    font-weight: 500;
+    background-color: #fff;
+}
+ :host ::ng-deep .fc-col-header-cell{
+  padding: 15px;
+ }
+ .notification {
+  position: fixed; /* Positionne le message en bas de la page */
+  bottom: 20px; /* Espace du bas */
+  left: 50%; /* Centrer horizontalement */
+  transform: translateX(-50%); /* Ajuster le centrage */
+  padding: 10px 20px;
+  border-radius: 5px;
+  color: white; /* Couleur du texte */
+  z-index: 1000; /* Assure que le message soit au-dessus d'autres éléments */
+  transition: opacity 0.5s ease-in-out; /* Animation de l'apparition */
+}

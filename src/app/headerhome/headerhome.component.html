@@ -1,0 +1,75 @@
+<div *ngFor="let homeDto of displayedHome">
+    <div class="h1">
+        <div class="hh1" style="display: flex;">
+            <div class="icone" style="display: flex;">
+                <span class="material-symbols-outlined">
+                    call
+                </span>
+                <h1>{{homeDto.numero}}</h1>
+                <img src="../../assets/images/8687085_ic_fluent_divider_tall_regular_icon.png" alt="">
+            </div>
+            <div class="icone" style="display: flex;">
+                <span class="material-symbols-outlined">
+                    mail
+                </span>
+                <h1>{{homeDto.email}}</h1>
+                <img src="../../assets/images/8687085_ic_fluent_divider_tall_regular_icon.png" alt="">
+            </div>
+            <div class="icone" style="display: flex;">
+                <span class="material-symbols-outlined">
+                    pin_drop
+                </span>
+                <h1>{{homeDto.local}}</h1>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="sidebar1">
+        <div class="imagehome">
+            <a href="/signin">
+                 <img [src]="homeDto.image" alt="{{ homeDto.name }}" class="img1">
+            </a>
+        </div>
+        <div class="lien">
+            <a href="">Home</a>
+            <a href="">doctor</a>
+            <a href="">Appointments</a>
+            <a href="">blog</a>
+            <a href="">event</a>
+            <a href="">contact</a>
+        </div>
+
+    </div>
+    <!-- Sidebar -->
+    <div class="sidebar2" [ngClass]="{'open': isSidebarOpen}">
+        <a href="javascript:void(0)" class="close-btn" (click)="toggleSidebar()">×</a>
+        <a href="#">Home</a>
+        <a href="#">Appointments</a>
+        <a href="#">blog</a>
+        <a href="#">event</a>
+        <a href="">contact</a>
+    </div>
+
+    <!-- Bouton d'ouverture de la sidebar pour les petits écrans -->
+    <div class="containerbotton">
+        <div class="imagehome2">
+            <img [src]="homeDto.image" alt="{{ homeDto.name }}" class="img1">
+        </div>
+        <div style="display: flex; display: flex;align-items: center;justify-content: center;">
+            <button class="open-btn" (click)="toggleSidebar()"><span class="material-symbols-outlined"
+                    style="color: #c5c5c5;">
+                    menu
+                </span></button>
+            <p style="color:  #c5c5c5;margin: 0;font-size: 14px;">MENU</p>
+
+        </div>
+    </div>
+</div>
+<app-evenment-image></app-evenment-image>
+<app-post-page></app-post-page>
+<app-faqts></app-faqts>
+<div id="chart"></div>
+  
+  
+  

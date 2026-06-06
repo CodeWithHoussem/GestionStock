@@ -1,0 +1,15 @@
+
+<div *ngIf="displayedEvenment.length > 0" class="carousel-container">
+    <div class="carousel">
+      <!-- Afficher l'image courante -->
+      <img [src]="displayedEvenment[currentIndex]?.image" alt="Image d'événement" class="carousel-image">
+      
+
+    
+  
+      <!-- Boutons de contrôle -->
+      <button class="prev" (click)="prevImage()">&#10094;</button>
+      <button class="next" (click)="nextImage()">&#10095;</button>
+    </div>
+  </div>
+  

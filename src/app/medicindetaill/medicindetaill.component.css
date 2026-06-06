@@ -1,0 +1,55 @@
+.card{
+    margin: 0;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+.images img{
+    width: 100%;
+}
+
+.imagetext p{
+    margin: 0 0 .75em;
+    font-weight: 500;
+    font-size: 16px;
+}
+.col4  label{
+    line-height: 1.42857;
+    color: #414244;
+    font-size: 14px;
+    font-weight: 500;
+}
+.progress-bar{
+    position: relative;
+}
+.progress{
+    margin: 0;
+    position: absolute;
+    left: 89px;
+    top: 95px;
+    z-index: 1;
+    color: #fff;
+}
+td{
+    padding: 15px;
+}
+@media(min-width: 760px) {
+    .imagetext{
+        flex: 0 1 calc(66.66666667% - var(--bs-gutter-x));  
+    }
+    .cardd,.col4, .images{
+        flex: 0 1 calc(33.33333333% - var(--bs-gutter-x));  
+    }
+    .card2{
+        width: 100%;
+    }
+
+}
+@media(max-width: 760px) {
+    .images,.imagetext,.cardd{
+      width: 100%;
+    }
+    .card2 {
+        width: 90%;
+    }
+
+}

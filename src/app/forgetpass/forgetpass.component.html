@@ -1,0 +1,13 @@
+<div class="home1">
+    <div class="home2">
+        <div class="form">
+            <div class="form2" *ngFor="let homeDto of displayedHome">
+                <img [src]="homeDto.image" alt="{{ homeDto.name }}" class="img1">
+                <h2>Inscrivez-vous pour créer un compte</h2>
+                <input type="email" [(ngModel)]="email" placeholder="Entrez votre adresse e-mail" style="margin-bottom: 20px;" data-aos="fade-up">
+                <button (click)="resetPassword()" data-aos="fade-up" data-aos-duration="2000">Réinitialiser le mot de passe</button>
+                <p class="pp" data-aos="fade-up" data-aos-duration="3000">Déjà membre ? <a href="" routerLink="/signin">Connectez-vous ici</a></p>  
+            </div>
+        </div>
+    </div>
+</div>

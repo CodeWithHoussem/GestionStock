@@ -1,0 +1,59 @@
+<app-doctor></app-doctor>
+<div class="home">
+  <div class="hometitle">
+    <h4 class="titlecomp">Doctor Dashboard</h4>
+    <img src="../../assets/images/home.svg" alt="" style="width: 18px;height: 18px;padding: 0px 2px;" class="image">
+    <p class="hometitleP">Calender</p>
+  </div>
+  <div class="card">
+
+
+    <div class="demo-app">
+
+      <div *ngIf="showEventModal" class="modal">
+        <div class="modal-content">
+          <div class="scroll-container">
+          <h3>Ajouter un nouvel événement</h3>
+         <div style="padding: 20px 24px 20px 24px;">
+          <label for="eventTitle">titre de evenment:</label>
+          <input id="eventTitle" type="text" [(ngModel)]="eventTitle" placeholder="Entrez le titre de l'événement">
+          <label for="eventType">type de evenment:</label>
+          <input id="eventType" list="eventTypes" [(ngModel)]="eventType" placeholder="Sélectionnez le type">
+          <datalist id="eventTypes">
+            <option value="travail"></option>
+            <option value="personnel"></option>
+          </datalist>
+      
+          <label for="startDate">Date de debut:</label>
+          <input id="startDate" type="date" [(ngModel)]="startDate">
+      
+          <label for="endDate">Date de fin:</label>
+          <input id="endDate" type="date" [(ngModel)]="endDate">
+      
+          <label for="eventDescription">Description:</label>
+          <textarea id="eventDescription" [(ngModel)]="eventDescription" placeholder="Entrez la description de l'événement" style="height: 50px;"></textarea>
+      
+          <button (click)="addEvent()" class="sub">Ajouter</button>
+          <button (click)="closeModal()" class="sub" style="background-color: red;margin-left: 10px;">Annuler</button>
+         </div>
+        </div>
+      </div>
+    </div>
+<!-- Message de notification -->
+<div *ngIf="notificationMessage" class="notification" [ngStyle]="{'background-color': notificationColor}">
+  {{ notificationMessage }}
+</div>
+    </div>
+
+
+    <div class="demo-app-main"
+      [ngStyle]="{'background-color': '#ffffff', 'border-radius': '5px', 'box-shadow': '0 2px 4px rgba(0, 0, 0, 0.1)'}">
+      <full-calendar *ngIf="calendarVisible" [options]="calendarOptions">
+        <ng-template #eventContent let-arg>
+          <b>{{ arg.timeText }}</b>
+          <i>{{ arg.event.title }}</i>
+        </ng-template>
+      </full-calendar>
+    </div>
+  </div>
+</div>

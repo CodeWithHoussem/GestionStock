@@ -1,0 +1,74 @@
+.row {
+    justify-content: normal;
+}
+.card {
+    padding: 12px;
+    margin-bottom: 23px;
+    width: 98.666664%;
+}
+.image img {
+    width: 130px;
+    height: 130px;
+}
+
+.userinformation {
+    justify-content: flex-start;
+    flex-direction: column !important;
+    display: flex !important;
+
+}
+
+.p {
+    margin: 0 0 .75em;
+    font-weight: 500 !important;
+    font-size: 18px;
+    color: #00bdf2;
+}
+
+.userinformation i {
+    padding-top: 16px;
+    padding-right: 16px;
+}
+  td{
+    padding: 16px;
+  }
+@media(min-width: 760px) {
+    .imag {
+        flex: 0 1 calc(16.66666667% - var(--bs-gutter-x));
+    }
+
+    .ptioncom {
+        flex: 0 1 calc(50% - var(--bs-gutter-x));
+    }
+
+    .userinformation {
+        flex: 0 1 calc(33.33333333% - var(--bs-gutter-x));
+    }
+}
+
+@media (max-width: 760px) {
+
+    .ptioncom {
+        width: 100%;
+    }
+
+}
+.b1{
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    width: auto;
+  }
+  .pagination{
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-top: 20px;
+  }
+  .detbut{
+    max-width: 120px;
+    height: 35px;
+  }
+  

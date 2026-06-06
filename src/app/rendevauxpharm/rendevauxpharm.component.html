@@ -1,0 +1,86 @@
+<app-pharmacy></app-pharmacy>
+<div class="home">
+    <div class="hometitle">
+        <h4 class="titlecomp">Tous les Rendez-vous</h4>
+        <img src="../../assets/images/home.svg" alt="" style="width: 18px; height: 18px; padding: 0px 2px;" class="image">
+        <p class="hometitleP">Rendez-vous</p>
+    </div>
+    <div class="materialTableHeader">
+        <div class="left">
+            <h2>Rendez-vous</h2>
+        </div>
+        <div style="position: relative;" class="right">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input [(ngModel)]="searchTerm" (input)="search()" placeholder="Nom du patient" class="pation">
+        </div>
+    </div>
+    <div class="row">
+        <div class="card" *ngIf="userInfo">
+            <div class="table-responsive">
+                <table *ngIf="rendevauxList.length > 0">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom du Patient</th>
+                        <th>Date du Rendez-vous</th>
+                        <th>Heure</th>
+                        <th>Email</th>
+                        <th>Téléphone</th>
+                        <th>Genre</th>
+                        <th>Acceptation</th>
+                        <th>Détail</th>
+                    </tr>
+                    <tr *ngFor="let rendevaux of rendevauxList.slice(currentPage * pageSize, (currentPage + 1) * pageSize)">
+                        <td>{{ rendevaux.id }}</td>
+                        <td>{{ rendevaux.pation.nom }}</td>
+                        <td>{{ rendevaux.addedDate | date: 'dd/MM/yyyy' }}</td>
+                        <td>
+                            <div class="fam">
+                                <i class="fa-regular fa-clock" style="color:#3f51b5;"></i>
+                                {{ rendevaux.addedDate | date: 'HH:mm' }}
+                            </div>
+                        </td>
+                        <td style="width: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
+                            <div class="fam">
+                                <i class="fa-regular fa-envelope" style="color: #f44336"></i>
+                                {{ rendevaux.pation.email }} 
+                            </div>
+                        </td>
+                        <td>
+                            <div class="fam">
+                                <i class="fa-solid fa-phone" style="color: #4caf50"></i>
+                                {{rendevaux.pation.phone}}
+                            </div>
+                        </td>
+                        <td>
+                            <div [ngClass]="{
+                                'female-background': rendevaux.pation.sex === 'female',
+                                'default-background': rendevaux.pation.sex !== 'female'
+                              }">
+                                {{ rendevaux.pation.sex }}  
+                            </div>
+                        </td>
+                        <td>{{ rendevaux.accepter ? 'Oui' : 'Non' }}</td>
+                        <td><button class="detbut" [routerLink]="['/rendevauxphrama', userInfo.id, 'ordonance', rendevaux.id]">Détail</button></td>
+                    </tr>
+                </table>
+
+                <p *ngIf="rendevauxList.length === 0">Aucun rendez-vous trouvé.</p>
+            </div>
+            <div class="pagination">
+                <label for="pageSize" style="font-size: 12px;">Taille de la page:</label>
+                <select id="pageSize" [(ngModel)]="pageSize" (change)="loadRendevaux()" class="number">
+                    <option value="2">2</option>
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                </select>
+                <p style="margin: 0; font-size: 12px;">{{ getDisplayedRange() }}</p>
+                <button (click)="previousPage()" [disabled]="currentPage === 0">
+                    <i class="fa-solid fa-arrow-left" style="font-size: 13px; color: black;"></i>
+                </button>
+                <button (click)="nextPage()" [disabled]="currentPage === totalPages - 1">
+                    <i class="fa-solid fa-arrow-right" style="font-size: 13px; color: black;"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

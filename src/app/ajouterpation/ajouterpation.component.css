@@ -1,0 +1,14 @@
+.card{
+    padding: 15px;
+    width: auto;
+}
+input,select{
+    width: 95%;
+    margin-bottom: 20px;
+}
+.sub{
+    cursor: pointer;
+    border-radius: 20px;
+    background-color: blue;
+    margin-right: 10px;
+}

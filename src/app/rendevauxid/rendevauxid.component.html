@@ -1,0 +1,124 @@
+<app-doctor></app-doctor>
+<div class="home" *ngIf="userInfo && rendevaux">
+    <div class="hometitle">
+        <h4 class="titlecomp">Tous les Rendez-vous</h4>
+        <img src="../../assets/images/home.svg" alt="" style="width: 18px; height: 18px; padding: 0px 2px;" class="image">
+        <p class="hometitleP">Tous les Rendez-vous</p>
+        <p class="hometitleP">Rendez-vous</p>
+    </div>
+    <div *ngIf="rendevaux">
+        <div class="row">
+            <div class="card">
+                <div class="row">
+                    <div class="imag">
+                        <div class="image">
+                            <img src="../../assets/images/dfb8770ebc590a2eaeb851c87597dfc7.png" alt=""
+                                 class="user-image" />
+                        </div>
+                    </div>
+                    <div class="ptioncom">
+                        <p class="p">{{rendevaux.pation.nom}}</p>
+                        <p>{{ rendevaux.addedDate | date: 'dd/MM/yyyy' }}</p>
+                        <p style="font-weight: bolder">Message :</p>
+                        <p>{{rendevaux.commentaire}}</p>
+                    </div>
+                    <div class="userinformation">
+                        <div>
+                            <i class="fa-solid fa-bed-pulse"></i> {{ rendevaux.pation.nom }}
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-genderless"></i>{{ rendevaux.pation.sex }}
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-location-dot"></i>Shanti Nagar Bldg No B 4
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-phone"></i>{{ rendevaux.pation.portable }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="card">
+            <div class="header">
+                <h2>Rendez-vous</h2>
+            </div>
+            <div *ngIf="rendevaux">
+                <form (ngSubmit)="updateRendevaux(rendevaux.id)">
+                    <div style="display: block; margin-bottom: 10px; padding: 10px 15px;">
+                        <label for="addedDate" style="margin-bottom: 10px;">Date d'ajout:</label><br>
+                        <input type="datetime-local" id="addedDate" [(ngModel)]="rendevaux.addedDate" name="addedDate"
+                               required />
+                    </div>
+                    <div style="display: block; margin-bottom: 10px; padding: 10px 15px;">
+                        <label for="commentaire" style="margin-bottom: 10px;">Message:</label><br>
+                        <textarea id="commentaire" [(ngModel)]="rendevaux.commentaire" name="commentaire"
+                                  required></textarea>
+                    </div>
+                    <button type="submit" class="sub">Mettre à jour</button>
+                </form>
+                <div *ngIf="!rendevaux">
+                    <p>Chargement des informations du rendez-vous...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+        <div class="materialTableHeader">
+            <div class="left">
+                <h2>Médicaments</h2>
+            </div>
+            <div style="position: relative;" class="right">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input [(ngModel)]="searchTerm" (input)="search()" placeholder="Nom du patient" class="pation">
+            </div>
+        </div>
+        <div class="row">
+            <div class="card">
+                <div class="table-responsive">
+                    <table *ngIf="medicinList.length > 0">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Type</th>
+                            <th>Quantité</th>
+                            <th>Date Ajoutée</th>
+                            <th>Détails</th>
+                        </tr>
+                        <tr *ngFor="let medicament of medicinList.slice(currentPage * pageSize, (currentPage + 1) * pageSize)">
+                            <td>{{ medicament.id }}</td>
+                            <td>{{ medicament.nom }}</td>
+                            <td>{{ medicament.type }}</td>
+                            <td>{{ medicament.quentiter }}</td>
+                            <td>{{ medicament.addedDate | date:'dd/MM/yyyy' }}</td>
+                            <td>
+                                <button class="detbut"
+                                        [routerLink]="['/doctor', userInfo.id, 'rendevaux', rendevaux.id, 'pation', rendevaux.pation.id, 'medicin', medicament.id]">
+                                    Détails
+                                </button>
+                            </td>
+                        </tr>
+                    </table>
+                    <p *ngIf="medicinList.length === 0">Aucun médicament trouvé.</p>
+                </div>
+                <div class="pagination">
+                    <label for="pageSize" style="font-size: 12px;">Taille de la page:</label>
+                    <select id="pageSize" [(ngModel)]="pageSize" (change)="getMedicin()" class="number">
+                        <option value="2">2</option>
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                    </select>
+                    <p style="margin: 0; font-size: 12px;">{{ getDisplayedRange() }}</p>
+                    <button (click)="previousPage()" [disabled]="currentPage === 0" class="b1">
+                        <i class="fa-solid fa-arrow-left" style="font-size: 13px; color: black;"></i>
+                    </button>
+                    <button (click)="nextPage()" [disabled]="currentPage === totalPages - 1" class="b1">
+                        <i class="fa-solid fa-arrow-right" style="font-size: 13px; color: black;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

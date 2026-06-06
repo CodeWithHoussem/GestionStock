@@ -1,0 +1,80 @@
+<app-doctor></app-doctor>
+<div class="home">
+    <div class="hometitle">
+        <h4 class="titlecomp">Tous les pations</h4>
+        <img src="../../assets/images/home.svg" alt="" style="width: 18px;height: 18px;padding: 0px 2px;" class="image">
+        <p class="hometitleP">Rendez-vous</p>
+    </div>
+    <div class="materialTableHeader">
+        <div class="left">
+            <h2>pations</h2>
+        </div>
+        <div style="position: relative;" class="right">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input [(ngModel)]="searchTerm" (input)="search()" placeholder="Nom du patient" class="pation">
+        </div>
+    </div>
+    <div class="row">
+        <div class="card" *ngIf="userInfo">
+            <div class="table-responsive">
+                <table *ngIf="pationList.length > 0">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Sexe</th>
+                        <th>Âge</th>
+                        <th>Téléphone</th>
+                        <th>Email</th>
+                        <th>Détail</th>
+                    </tr>
+                    <tr
+                    *ngFor="let pation of pationList.slice(currentPage * pageSize, (currentPage + 1) * pageSize)">
+                    <td>{{ pation.id }}</td>
+                    <td>{{pation.nom}}</td>
+                    <td style="    width: 21px;">
+                        <div [ngClass]="{
+                            'female-background': pation.sex === 'female',
+                            'default-background': pation.sex !== 'female'
+                          }">
+                            {{pation.sex }}  
+                        </div>
+                    </td>
+                    <td>{{pation.age}}</td>
+                    <td>
+                        <div class="fam">
+                            <i class="fa-solid fa-phone" style="color: #4caf50"></i>
+                            {{pation.phone}}
+                        </div>
+                    </td>
+                    <td style="width: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
+                        <div class="fam">
+                            <i class="fa-regular fa-envelope" style="color: #f44336"></i>
+                            {{pation.email }} 
+                        </div>
+                    </td>
+                    <td>
+                        <button class="detbut"
+                        [routerLink]="['/doctor', userInfo.id, 'pation', pation.id]">
+                            Détail
+                        </button>
+                    </td>
+                    </tr>
+                </table>
+                <p *ngIf="pationList.length === 0">Aucun patient trouvé.</p>
+            </div>
+            <div class="pagination">
+                <label for="pageSize" style="font-size: 12px;">Taille de la page :</label>
+                <select id="pageSize" [(ngModel)]="pageSize" (change)="getAllPations()" class="number">
+                    <option value="2">2</option>
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                </select>
+                <p style="margin: 0;font-size: 12px;">{{ getDisplayedRange() }}</p>
+                <button (click)="previousPage()" [disabled]="currentPage === 0"><i class="fa-solid fa-arrow-left"
+                        style="font-size: 13px;color: black;"></i></button>
+                <button (click)="nextPage()" [disabled]="currentPage === totalPages - 1"><i
+                        class="fa-solid fa-arrow-right" style="font-size: 13px;color: black;"></i></button>
+            </div>
+        </div>
+    </div>
+</div>

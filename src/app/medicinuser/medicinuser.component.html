@@ -1,0 +1,47 @@
+<app-doctor></app-doctor>
+<div class="home" *ngIf="medicament && rendevaux">
+  <div class="hometitle">
+    <h4 class="titlecomp">All Appointments</h4>
+    <img src="../../assets/images/home.svg" alt="" style="width: 18px;height: 18px;padding: 0px 2px;" class="image">
+    <p class="hometitleP"> Appointments</p>
+    <p class="hometitleP"> Medicin</p>
+</div>
+<div class="materialTableHeader">
+  <div class="left">
+      <h2>Medicin quentity</h2>
+  </div>
+  <div style="position: relative;" class="right">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input  type="number" [(ngModel)]="quantite" placeholder="Enter quantity" class="pation">
+      <button (click)="utiliserMedicament(rendevaux.pation.id, medicament.id, quantite)"
+      style="margin-left: 10px;" class="sub">Utiliser Médicament</button>
+  </div>
+</div>
+<div class="row">
+  <div class="card">
+
+      <div class="table-responsive">
+        <table >
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Type</th>
+            <th>quentity</th>
+            <th>Date Ajoutée</th>
+        </tr>
+        
+          <tr > 
+            <td>{{medicament.id}}</td>
+            <td>{{ medicament.nom }}</td>
+            <td> {{ medicament.type }}</td>
+            <td>{{ medicament.quentiter }}</td>
+            <td>{{ medicament.addedDate | date:'dd/MM/yyyy'}}</td>
+          </tr>
+        </table>
+      </div>
+  </div>
+</div>
+</div>
+
+
+  

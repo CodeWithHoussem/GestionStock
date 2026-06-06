@@ -1,0 +1,73 @@
+<div class="a2" >
+    <button class="menu-toggle" (click)="toggleMenu()">Menu</button>
+    <div class="scroll-container" [class.hidden]="!isMenuVisible">
+
+        <div class="content">
+            <div style="position: relative;display: block;">
+                <div class="sidebar-menu">
+                    <ul class="list">
+                        <li class="title">
+                            menu
+                        </li>
+                        <li>
+                            <a [routerLink]="['/user']" routerLinkActive="active"
+                                [routerLinkActiveOptions]="{ exact: true }"><i class='bx bx-user-circle'></i>profile</a>
+                        </li>
+                        <li class="title">
+                            Classes
+                        </li>
+                        <li>
+                            <a [routerLink]="['/emploit']" routerLinkActive="active"
+                                [routerLinkActiveOptions]="{ exact: true }"><i class='bx bx-calendar-event'></i>time schedule</a>
+                        </li>
+                        <li>
+                            <a [routerLink]="['/emploit2']" routerLinkActive="active"
+                                [routerLinkActiveOptions]="{ exact: true }"><i class="fa-solid fa-calendar-check"></i>My time</a>
+                        </li>
+                        <li class="title">
+                            Evente
+                        </li>
+                        <li>
+                            <a [routerLink]="['/emploitev']" routerLinkActive="active"
+                                [routerLinkActiveOptions]="{ exact: true }"><i class='bx bx-calendar-event'></i>Latest Event</a>
+                        </li>
+                        <li>
+                            <a [routerLink]="['/newev']" routerLinkActive="active"
+                                [routerLinkActiveOptions]="{ exact: true }"><i class="fa-regular fa-calendar-plus"></i>new Event</a>
+                        </li>
+
+                        <li class="title">
+                            Frend
+                        </li>
+                        <li>
+                            <a [routerLink]="['/frend']" routerLinkActive="active"
+                                [routerLinkActiveOptions]="{ exact: true }"><i class='bx bxs-user-detail'></i>Frends</a>
+                        </li>
+                        <li class="title">
+                            Shops
+                        </li>
+                        <li>
+                            <a [routerLink]="['/chop']" routerLinkActive="active"
+                                [routerLinkActiveOptions]="{ exact: true }"><i class='bx bxs-store'></i>Shops</a>
+                        </li>
+                        <li>
+                            <a [routerLink]="['/monchop']" routerLinkActive="active"
+                                [routerLinkActiveOptions]="{ exact: true }"><i class='bx bx-cart-add'></i>My bascet</a>
+                        </li>
+                        <li>
+                            <a [routerLink]="['/monpay']" routerLinkActive="active"
+                                [routerLinkActiveOptions]="{ exact: true }"><i class='bx bx-cart-download'></i>my product paid for</a>
+                        </li>
+                        <li class="title">
+                            disconnect
+                        </li> 
+                        <li>
+                            <a [routerLink]="['/form']" routerLinkActive="active"
+                                [routerLinkActiveOptions]="{ exact: true }"><i class='bx bx-log-out'></i>disconnect</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+      </div>
+</div>

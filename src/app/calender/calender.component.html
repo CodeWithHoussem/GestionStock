@@ -1,0 +1,69 @@
+<app-doctor></app-doctor>
+<div class="home">
+    <div class="hometitle">
+        <h4 class="titlecomp">Accueil</h4>
+        <img src="../../assets/images/home.svg" alt="" style="width: 18px;height: 18px;padding: 0px 2px;" class="image">
+    </div>
+
+    <div class="card">
+        <div class="header" style="height: 43px;">
+            <h2>Mon Accueil</h2>
+        </div>
+        <div class="table-responsive" *ngFor="let homeDto of displayedHome">
+            <table>
+                <tr>
+                    <td>Nom</td>
+                    <td>{{homeDto.nom}}</td>
+                </tr>
+                <tr>
+                    <td>Email</td>
+                    <td>{{homeDto.email}}</td>
+                </tr>
+                <tr>
+                    <td>Numéro</td>
+                    <td>{{homeDto.numero}}</td>
+                </tr>
+                <tr>
+                    <td>Localisation</td>
+                    <td>{{homeDto.local}}</td>
+                </tr>
+                <tr>
+                    <td>Limite de Stock</td>
+                    <td>{{homeDto.longpharmacy}}</td>
+                </tr>
+                <tr>
+                    <td>Quantité</td>
+                    <td>{{totalQuantite2}}</td>
+                </tr>
+                <tr>
+                    <td>Type de Médicament</td>
+                    <td>{{numberCountMedicaments}}</td>
+                </tr>
+                <tr>
+                    <td>Médicament Utilisé</td>
+                    <td>{{totalQuantite}}</td>
+                </tr>
+                <tr>
+                    <td>Médicament Non Existant</td>
+                    <td>{{totalQuantite3}}</td>
+                </tr>
+                <tr>
+                    <td>Docteur</td>
+                    <td>{{numberOfDoctors}}</td>
+                </tr>
+                <tr>
+                    <td>Personnel</td>
+                    <td>{{numberOfDoctorsAssistance}}</td>
+                </tr>
+                <tr>
+                    <td>Patient</td>
+                    <td>{{numberOfPation}}</td>
+                </tr>
+                <tr>
+                    <td>Rendez-vous</td>
+                    <td>{{numberOfRendevaux}}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>

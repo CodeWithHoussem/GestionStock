@@ -1,0 +1,54 @@
+<app-assisstant></app-assisstant>
+<div class="home">
+    <div class="hometitle">
+        <h4 class="titlecomp">Pation</h4>
+        <img src="../../assets/images/home.svg" alt="" style="width: 18px; height: 18px; padding: 0px 2px;" class="image">
+        <p class="hometitleP">Ajouter Pation</p>
+    </div>
+    <div class="card">
+<div class="header">
+    <h2>Ajouter pation</h2>
+</div>
+<form (ngSubmit)="ajouterPation()" #pationForm="ngForm">
+    <div>
+      <label for="nom">Nom</label>
+      <input type="text" id="nom" name="nom" [(ngModel)]="pation.nom" required />
+    </div>
+  
+    <div>
+      <label for="prenom">Prénom</label>
+      <input type="text" id="prenom" name="prenom" [(ngModel)]="pation.Prenom" required />
+    </div>
+  
+    <div>
+      <label for="sex">Sexe</label><br>
+      <select id="sex" name="sex" [(ngModel)]="pation.sex" required>
+        <option value="" disabled>Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+  
+    <div>
+      <label for="age">Âge</label><br>
+      <input type="number" id="age" name="age" [(ngModel)]="pation.age" required />
+    </div>
+  
+    <div>
+      <label for="phone">Téléphone</label>
+      <input type="tel" id="phone" name="phone" [(ngModel)]="pation.phone" required />
+    </div>
+  
+    <div>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" [(ngModel)]="pation.email" required />
+    </div>
+    <button type="submit" [disabled]="!pationForm.form.valid" class="sub">Ajouter Patient</button>
+    <div *ngIf="isAdded" class="success-message">
+        Patient ajouté avec succès!
+      </div>
+  </form>
+  
+    </div>
+</div>

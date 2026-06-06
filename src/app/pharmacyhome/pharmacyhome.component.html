@@ -1,0 +1,185 @@
+<app-pharmacy></app-pharmacy>
+<div class="home">
+    <div class="hometitle">
+        <h4 class="titlecomp">Tableau de Bord des Docteurs</h4>
+        <img src="../../assets/images/home.svg" alt="" style="width: 18px; height: 18px; padding: 0px 2px;" class="image">
+        <p class="hometitleP">Tableau de Bord</p>
+    </div>
+    <div class="row">
+        <div class="box">
+            <div class="boxcontainre" style="background: linear-gradient(to left, #3a7bd5, #3a6073) !important;">
+                <div class="infobox">
+                    <p>Docteurs</p>
+                    <p>
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <span *ngIf="numberOfDoctors !== undefined">
+                            {{ numberOfDoctors }}
+                        </span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="box">
+            <div class="boxcontainre" style="background: linear-gradient(to right, #c33764, #1d2671) !important; color: #fff;">
+                <div class="infobox">
+                    <p>Assistant Docteur</p>
+                    <p>
+                        <i class="fa-solid fa-handshake-angle"></i>
+                        <span *ngIf="numberOfDoctorsAssistance !== undefined">
+                            {{ numberOfDoctorsAssistance }}
+                        </span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="box">
+            <div class="boxcontainre" style="background: linear-gradient(to left, #134e5e, #71b280) !important;">
+                <div class="infobox">
+                    <p>Pharmacie</p>
+                    <p>
+                        <i class="fa-solid fa-mortar-pestle"></i>
+                        <span *ngIf="numberOfPharmacy !== undefined">
+                            {{ numberOfPharmacy }}
+                        </span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="box">
+            <div class="boxcontainre" style="background: linear-gradient(to left, #d38312, #a83279) !important;">
+                <div class="infobox">
+                    <p>Médicament</p>
+                    <p>
+                        <i class="fa-solid fa-prescription-bottle-medical"></i>
+                        <span *ngIf="numberCountMedicaments !== undefined">
+                            {{ numberCountMedicaments }}
+                        </span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="card">
+            <div class="header">
+                <h2>Médicament</h2>
+            </div>
+            <div class="body">
+                <div *ngIf="medicamentCounts" class="chart">
+                    <div id="chart"></div> <!-- Élément pour le graphique -->
+                </div>
+            </div>
+        </div>
+        <div class="ddd">
+            <div class="card" style="margin: 0; width: 100%; height: 100%;">
+                <app-chartjscercle></app-chartjscercle>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="card">
+            <div class="header">
+                <h2>Rendez-vous d'aujourd'hui</h2>
+            </div>
+            <div class="body" *ngIf="userInfo">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nom du Patient</th>
+                                <th>Genre</th>
+                                <th>Dernière Visite</th>
+                                <th>Détails</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let rendezvous of unacceptedRendezvous">
+                                <td>{{ rendezvous.id }}</td>
+                                <td>{{ rendezvous.pation.nom }}</td>
+                                <td>{{ rendezvous.pation.sex }}</td>
+                                <td>{{ rendezvous.addedDate | date:'dd/MM/yyyy' }}</td>
+                                <td>
+                                    <button class="detbut" [routerLink]="['/doctor', userInfo.id, 'rendevaux', rendezvous.id]">
+                                        Détails</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="ddd">
+            <div class="card" style="margin: 0; width: 100%;">
+                <div class="header">
+                    <h2>Insuffisant</h2>
+                </div>
+                <ul *ngFor="let medecament of medecaments">
+                    <li>
+                        <div style="display: flex; align-items: center;">
+                            <i class="fa-solid fa-prescription-bottle-medical" style="margin: 0px 12px;"></i>
+                            {{ medecament.pation.nom }}
+                        </div>
+                        <p style="color: #96a2b4; margin: 0; font-size: 12px; font-weight: 400;">
+                            {{ medecament.quantiteUtilisee }} médicaments
+                        </p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="row" style="padding: 0px 12px;">
+        <div class="card3" style="margin-right: 0;">
+            <div class="body">
+                <div class="header">
+                    <h2>Médicaments les plus utilisés</h2>
+                </div>
+                <div class="scroll-container">
+                    <ul class="ulusermed">
+                        <li *ngFor="let quantite of quantites">
+                            <div>{{ quantite[1] }}</div>
+                            <div>{{ quantite[2] }}</div>
+                            <span *ngIf="quantite[2] > 100">
+                                <i class="fa-solid fa-arrow-up" style="font-size: 20px; color: #f9683a;"></i>
+                            </span>
+                            <span *ngIf="quantite[2] < 100">
+                                <i class="fa-solid fa-arrow-down" style="font-size: 20px; color: #0bc53a;"></i>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="card3">
+            <div class="body">
+                <div class="header">
+                    <h2>Pénurie de Médicaments</h2>
+                </div>
+                <div class="scroll-container">
+                    <ul class="ulusermed">
+                        <li *ngFor="let quantites of quantitesnon">
+                            <div>{{ quantites[1] }}</div>
+                            <div>{{ quantites[2] }}</div>
+                            <span *ngIf="quantites[2] > 100">
+                                <i class="fa-solid fa-arrow-up" style="font-size: 20px; color: #f9683a;"></i>
+                            </span>
+                            <span *ngIf="quantites[2] < 100">
+                                <i class="fa-solid fa-arrow-down" style="font-size: 20px; color: #0bc53a;"></i>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="card3">
+            <div class="body">
+                <div class="header">
+                    <h2>Nombre de Patients</h2>
+                </div>
+                <div>
+                    <app-chartline></app-chartline>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

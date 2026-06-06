@@ -1,0 +1,39 @@
+<app-doctor></app-doctor>
+<div class="home">
+    <div class="hometitle">
+        <h4 class="titlecomp">All Assistant</h4>
+        <img src="../../assets/images/home.svg" alt="" style="width: 18px;height: 18px;padding: 0px 2px;" class="image">
+        <p class="hometitleP">assistant</p>
+    </div>
+    <div class="card">
+        <div class="header" style="height: 43px;">
+            <h2>Assistant </h2>
+        </div>
+        <div class="row">
+            <div class="cartUser" *ngFor="let utilisateur of utilisateurs; let i = index">
+              <div class="cartbody">
+                <div class="profilheader" [ngStyle]="{'background': getUserGradient(utilisateur.id)}">
+                  <div class="username">
+                    {{ utilisateur.username }}
+                  </div>
+                  <div class="role" style="font-size: 12px;">
+                    <span *ngFor="let role of utilisateur.roles; let i = index">
+                      {{ role.name }}<span *ngIf="i < utilisateur.roles.length - 1">, </span>
+                    </span>
+                  </div>
+                </div>
+                <img [src]="utilisateur.image" alt="">
+                <p style="margin: 0 0 .75em;">   {{ utilisateur.email }}</p>
+                <div style="display: flex;justify-content: center;align-items: center;padding-bottom: 20px;">
+                    <i class="fa-solid fa-phone" style="font-size: 14px;margin-right: 10px;"></i>
+                   {{utilisateur.phone}}
+                </div>
+              </div>
+            </div>
+
+        </div>
+        <ng-template #noData>
+            <p>Aucun utilisateur trouvé.</p>
+          </ng-template>
+    </div>
+</div>

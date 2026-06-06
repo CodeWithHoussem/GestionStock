@@ -1,0 +1,110 @@
+<app-doctor></app-doctor>
+<div class="home">
+    <div class="hometitle">
+        <h4 class="titlecomp">Patient</h4>
+        <img src="../../assets/images/home.svg" alt="" style="width: 18px;height: 18px;padding: 0px 2px;" class="image">
+        <p class="hometitleP">Patient</p>
+        <p class="hometitleP">Profil</p>
+    </div>
+    <div class="row">
+        <div class="col1">
+            <div class="card" style="text-align: center;height: 309px;">
+                <img src="../../assets/images/dfb8770ebc590a2eaeb851c87597dfc7.png" alt="" style="width: 100%;border-radius: 10px;height: 100%;">
+            </div>
+            <div class="card">
+                <div class="header" style="height: 43px;">
+                    <h2>À propos du Patient</h2>
+                </div>
+                <div style="padding: 15px;">
+                    <p>{{pation.aboutPatient}}</p>
+                    <p style="font-size: 12px;color: #96A2B4;margin-bottom: 0px;">Nom du Patient :</p>
+                    <p>{{pation.nom}}</p>
+                    <hr>
+                    <p style="font-size: 12px;color: #96A2B4;margin-bottom: 0px;">Prénom du Patient :</p>
+                    <p>{{pation.prenom}}</p>
+                    <hr>
+                    <p style="font-size: 12px;color: #96A2B4;margin-bottom: 0px;">Âge du Patient :</p>
+                    <p>{{pation.age}}</p>
+                    <hr>
+                    <p style="font-size: 12px;color: #96A2B4;margin-bottom: 0px;">Sexe du Patient :</p>
+                    <p>{{pation.sex}}</p>
+                    <hr>
+                    <p style="font-size: 12px;color: #96A2B4;margin-bottom: 0px;">Téléphone du Patient :</p>
+                    <p>{{pation.portable}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col2">
+            <div class="card">
+                <div class="header" style="height: 43px;">
+                    <h2>À propos de</h2>
+                </div>
+                <div style="padding: 15px;">
+                    <p>Notre hôpital s'engage à offrir des services de santé accessibles, efficaces et humains. Grâce à une équipe dévouée de médecins, d'infirmiers et de professionnels de la santé, nous mettons tout en œuvre pour assurer le bien-être de nos patients.</p>
+                    <p>Notre établissement est équipé des dernières technologies médicales pour offrir des diagnostics précis et des traitements adaptés à chaque patient. Que ce soit pour des consultations de routine ou des soins d'urgence, nous sommes ici pour vous accompagner à chaque étape de votre parcours de santé avec compassion et expertise.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="header" style="height: 43px;">
+                    <h2>Rapport Général</h2>
+                </div>
+                <div style="padding: 15px;">
+                    <div class="skill-container">
+                        <div class="skill-header">
+                            <p>{{ skillName }}</p>
+                            <p>{{ progress }}</p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" [style.width]="progress + '%'" style="background: linear-gradient(45deg,#9ce89d,#cdfa7e)!important;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-container">
+                        <div class="skill-header">
+                            <p>{{ skillName2 }}</p>
+                            <p>{{ progress2 }}</p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" [style.width]="progress2 + '%'" style="background:linear-gradient(135deg,#ffc480,#ff763b)!important"></div>
+                        </div>
+                    </div>
+                    <div class="skill-container">
+                        <div class="skill-header">
+                            <p>{{ skillName3 }}</p>
+                            <p>{{ progress3 }}%</p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" [style.width]="progress3 + '%'" style="background:linear-gradient(45deg, #72c2ff, #86f0ff) !important;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-container">
+                        <div class="skill-header">
+                            <p>{{ skillName4 }}</p>
+                            <p>{{ progress4 }}%</p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" [style.width]="progress4 + '%'" style="background:linear-gradient(230deg, #759bff, #843cf6) !important;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="table-responsive">
+                    <table>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Type</th>
+                            <th>Quantité</th>
+                            <th>Date</th>
+                        </tr>
+                        <tr *ngFor="let utilisation of utilisations">
+                            <td>{{ utilisation.medicament.nom }}</td>
+                            <td>{{ utilisation.medicament.type }}</td>
+                            <td>{{ utilisation.quantiteUtilisee }}</td>
+                            <td>{{ utilisation.utilisationDate | date:'dd/MM/yyyy' }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

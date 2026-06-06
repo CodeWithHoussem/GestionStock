@@ -1,0 +1,67 @@
+
+.card{
+    margin-left: 0;
+    margin-right: 0;
+}
+h2{
+    font-size: 16px;
+}
+p{
+    color: #555;
+    line-height: 24px;
+}
+hr{
+    margin: 1rem 0;
+    color: inherit; 
+    border: 0;
+    border-top: 1px solid #dee2e6
+}
+@media (min-width: 992px) {
+    .col1{
+        flex: 0 1 calc(33.33333333% - var(--bs-gutter-x));
+    }
+    .col2{
+        flex: 0 1 calc(66.66666667% - var(--bs-gutter-x));
+  
+    }
+}
+@media (max-width: 992px) {
+
+    .col1 {
+        width: 100%;
+    }
+    .col2{
+      width: 100%;
+  
+    }
+
+}
+@media (max-width: 340px){
+  .col1 {
+    width: 93%;
+}
+.col2{
+  width: 93%;
+}
+}
+.skill-container {
+   margin-bottom: 16px;
+  }
+  .skill-container p {
+    font-weight:
+    500;margin: 0;
+    font-size: 17px;
+  }
+  .skill-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-weight: bold;
+  }
+  
+
+  
+
+  td{
+    padding: 16px;
+  }

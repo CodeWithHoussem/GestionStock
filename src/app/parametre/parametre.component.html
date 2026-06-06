@@ -1,0 +1,164 @@
+<app-doctor></app-doctor>
+<div class="home" *ngIf="userInfo">
+    <div class="hometitle">
+        <h4 class="titlecomp">Paramètres</h4>
+        <img src="../../assets/images/home.svg" alt="" style="width: 18px;height: 18px;padding: 0px 2px;" class="image">
+        <p class="hometitleP">Paramètres</p>
+    </div>
+
+    <div class="card">
+        <div class="header">
+            <h2>Paramètres de Sécurité</h2>
+        </div>
+        <form (ngSubmit)="changeUserPassword(userInfo.id, oldPassword.value, newPassword.value)">
+            <input type="password" #oldPassword placeholder="Ancien mot de passe" required /> <br><br>
+            <input type="password" #newPassword placeholder="Nouveau mot de passe" required /> <br><br>
+            <button type="submit" class="sub">Enregistrer</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="header">
+            <h2>Paramètres du Compte</h2>
+        </div>
+        <form (ngSubmit)="modifierUser(userInfo.id)">
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur :</label>
+                <input
+                    type="text"
+                    id="username"
+                    class="form-control"
+                    [(ngModel)]="userInfo.username"
+                    name="username"
+                    required
+                /> <br> <br>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email :</label>
+                <input
+                    type="email"
+                    id="email"
+                    class="form-control"
+                    [(ngModel)]="userInfo.email"
+                    name="email"
+                    required
+                /> <br> <br>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Téléphone :</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    class="form-control"
+                    [(ngModel)]="userInfo.phone"
+                    name="phone"
+                    required
+                /> <br> <br>
+            </div>
+
+            <button type="submit" class="sub">Mettre à jour</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="header">
+            <h2>Mise à jour de l'image de profil</h2>
+        </div>
+        <form (ngSubmit)="onUpdateImage(userInfo.id)">
+            <div class="form-group">
+                <label for="fileInput">Choisir une nouvelle image :</label>
+                <input 
+                    type="file" 
+                    id="fileInput" 
+                    (change)="onFileSelected($event)" 
+                    accept="image/*" 
+                    class="form-control"
+                />
+            </div> <br>
+            <button type="submit" class="sub" [disabled]="!selectedFile">Mettre à jour</button>
+        </form>
+    </div>
+    <div class="card" *ngIf="HomeInfo">
+        <div class="header">
+            <h2>Paramètres d'acceuill</h2>
+        </div>
+        <form (ngSubmit)="modofierHome(1)">
+            <div class="form-group">
+                <label for="nom">Nom d'acceuill :</label>
+                <input
+                    type="text"
+                    id="nom"
+                    class="form-control"
+                    [(ngModel)]="HomeInfo.nom"
+                    name="username"
+                    required
+                /> <br> <br>
+            </div>
+            <div class="form-group">
+                <label for="phone">Téléphone :</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    class="form-control"
+                    [(ngModel)]="HomeInfo.numero"
+                    name="phone"
+                    required
+                /> <br> <br>
+            </div>
+            <div class="form-group">
+                <label for="Email">Email :</label>
+                <input
+                    type="text"
+                    id="Email"
+                    class="form-control"
+                    [(ngModel)]="HomeInfo.email"
+                    name="Email"
+                    required
+                /> <br> <br>
+            </div>
+            <div class="form-group">
+                <label for="local">localalisation :</label>
+                <input
+                    type="text"
+                    id="local"
+                    class="form-control"
+                    [(ngModel)]="HomeInfo.local"
+                    name="local"
+                    required
+                /> <br> <br>
+            </div>
+            <div class="form-group">
+                <label for="quent">quentiter :</label>
+                <input
+                    type="number"
+                    id="quent"
+                    class="form-control"
+                    [(ngModel)]="HomeInfo.longpharmacy"
+                    name="quent"
+                    required
+                /> <br> <br>
+            </div>
+            <button type="submit" class="sub">Mettre à jour</button>
+    </form>
+    </div>
+    <div class="card">
+        <div class="header">
+            <h2>Mise à jour de l'image de L'acceuill</h2>
+        </div>
+       <form (ngSubmit)="onUpdateImageHome(1)">
+        <div class="form-group">
+            <label for="fileInput">Choisir une nouvelle image :</label>
+            <input 
+                type="file" 
+                id="fileInput" 
+                (change)="onFileSelected($event)" 
+                accept="image/*" 
+                class="form-control"
+            />
+        </div> <br>
+        <button type="submit" class="sub" [disabled]="!selectedFile">Mettre à jour</button>
+       </form>
+    </div>
+</div>

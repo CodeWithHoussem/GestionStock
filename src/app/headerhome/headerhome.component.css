@@ -1,0 +1,222 @@
+.h1 {
+    font-size: 2rem;
+    background-color: #f3f3f3;
+}
+
+.hh1 {
+    display: flex;
+    justify-content: flex-end; 
+    gap: 10px; /* Espace entre les éléments */
+}
+
+.hh1 h1 {
+    margin: 0;
+    font-size: 14px;
+    font-family: Arial, Helvetica, sans-serif;
+    color:  #4bbcd7;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+.icone {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    gap: 5px; /* Espace entre l'icône et le numéro de téléphone */
+}
+.icone span{
+    font-size: 14px;
+    color:  #4bbcd7;
+}
+.icone  p{
+    color: #ddd;
+    margin: 0;
+} 
+.icone img{
+    width: 14px;
+}
+.lien a:hover{
+    color: #ffffff;
+    background-color:#4bbcd7 ;
+}
+.sidebar2 {
+    height: 100%;
+    width: 250px;
+    position: fixed;
+    top: 0;
+    left: -250px;
+    background-color: white;
+    color: black;
+    overflow-x: hidden;
+    transition: 0.3s;
+    padding-top: 60px;
+    z-index: 1000; /* Assure que la sidebar est au-dessus du contenu */
+  }
+  
+  .sidebar2 a {
+    padding: 10px 15px;
+    text-decoration: none;
+    font-size: 14px;
+    color: #4bbcd7;
+    display: block;
+    transition: 0.3s;
+
+  }
+  
+  .sidebar2 a:hover {
+    background-color: #4bbcd7;
+    color: #ffffff;
+  }
+  
+  .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 25px;
+    font-size: 36px;
+    cursor: pointer;
+  }
+  
+  .open-btn {
+
+    font-weight: 900;
+    font-size: 14px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+  }
+  
+  /* Sidebar ouverte */
+  .sidebar2.open {
+    left: 0;
+  }
+  
+/* Pour les petits écrans (téléphones) */
+@media (max-width: 600px) {
+    .hh1  {
+        flex-direction: column;
+        align-items: flex-end; /* Aligne le texte à droite verticalement sur petits écrans */
+    }
+    .h1 {
+        font-size: 1.5rem;
+        padding-right: 43px;
+        padding-top: 5px;
+        padding-bottom: 5px;
+
+    }
+    .icone{
+        font-size: 1.5rem;
+    }
+    .icone img{
+        display: none;
+    }
+    .hh1 h1 {
+        font-size: 14px;
+    }
+    .sidebar1{
+        display: none;
+    }
+    .containerbotton{
+        padding: 0px 66px;
+        display: block;
+        text-align: center;
+        margin-top: 31px;
+    }
+    .imagehome2{
+        margin-top: 10px;
+    }
+    .imagehome2 img{
+        width: 198px;
+        height: 40px;
+    }
+}
+
+/* Pour les tablettes */
+@media (min-width: 600px) and (max-width: 992px) {
+    .h1 {
+        font-size: 1.75rem;
+        padding-right: 64px;
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+    .hh1 h1 {
+        font-size: 14px;
+    }
+   
+    .sidebar1{
+        display: none;
+    }
+    .containerbotton{
+        padding: 0px 95.5px;
+        display: block;
+        text-align: center;
+        margin-top: 31px;
+    }
+    .imagehome2{
+        margin-top: 31px;
+    }
+    .imagehome2 img{
+        width: 170px;
+        height: 35px;
+    }
+}
+
+/* Pour les grands écrans (ordinateurs) */
+@media (min-width: 992px) {
+    .h1 {
+        font-size: 2.5rem;
+        padding-right: 90.9px;
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+    .hh1 h1 {
+        font-size: 14px;
+    }
+    .sidebar1{
+        position: relative;
+  
+        box-sizing: border-box;
+        width: 100%;
+        padding-left: 119.5px;
+        padding-right: 119.5px;
+        display: flex;
+        border-bottom: 5px solid #4bbcd7;
+        margin-top: 27px;
+        padding-bottom: 15px;
+    }
+  .lien{
+        display: flex;
+        justify-content: right;
+        margin-bottom: 5px;
+        width: 805px;
+    }
+    .lien a{
+    font-size: 14px;
+    text-transform: uppercase;
+    color: #333334;
+    background-color: #ffffff;
+    padding: 15px 11px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    }
+    .sidebar2{
+        display: none;
+    }
+    .open-btn{
+        display: none;
+    }
+    .containerbotton p{
+        display: none;
+    }
+    .imagehome{
+        padding: 0px 15px;
+        
+    }
+    .imagehome img{
+       width: 198px;
+       height: 40px; 
+    }
+    .imagehome2{
+        display: none;
+    }
+}

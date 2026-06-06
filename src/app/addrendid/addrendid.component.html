@@ -1,0 +1,49 @@
+<app-assisstant></app-assisstant>
+<div class="home">
+    <div class="hometitle">
+        <h4 class="titlecomp">Pation</h4>
+        <img src="../../assets/images/home.svg" alt="" style="width: 18px;height: 18px;padding: 0px 2px;" class="image">
+        <p class="hometitleP">Ajouter rendevaux</p>
+    </div>
+    <div  *ngIf="pation">
+        <div class="card">
+            <div class="header">
+                <h2>Détails du Patient</h2>
+            </div>
+            <table>
+                <tr>
+                    <th>nom</th>
+                    <td>{{pation.nom}}</td>
+                </tr>
+                <tr>
+                    <th>email</th>
+                    <td>{{pation.email}}</td>
+                </tr>
+                <tr>
+                    <th>numero</th>
+                    <td>{{pation.Phone}}</td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+    <div class="card">
+        <div class="header">
+            <h2>Ajouter Rendevaux</h2>
+        </div>
+        <form (ngSubmit)="addRendivaux()" #rendezvousForm="ngForm">
+
+            <div class="form-group">
+                <label for="addedDate">le Date de rendez-vous:</label><br>
+                <input type="date" id="addedDate" class="form-control" [(ngModel)]="Rendevaux.addedDate"
+                    name="addedDate" required />
+            </div>
+            <button type="submit" class="sub" [disabled]="!rendezvousForm.form.valid">
+                Ajouter Rendez-vous
+            </button>
+            <div *ngIf="isRendivauxAdded" class="success-message">
+                Rendez-vous ajouté avec succès!
+              </div>
+        </form>
+    </div>
+</div>

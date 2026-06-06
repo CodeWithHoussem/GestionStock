@@ -1,0 +1,140 @@
+<app-doctor></app-doctor>
+<div class="home" *ngIf="medicament">
+    <div class="hometitle">
+        <h4 class="titlecomp">Tous les médicaments</h4>
+        <img src="../../assets/images/home.svg" alt="" style="width: 18px;height: 18px;padding: 0px 2px;" class="image">
+        <p class="hometitleP">médicament</p>
+    </div>
+<div class="card">
+    <div class="row">
+        <div class="images">
+              <img src="../../assets/images/welcome.png" alt="">
+        </div>
+        <div class="imagetext">
+         <p>Médicament</p>
+         <p style="color: #2196f3!important;font-size: 25px;margin-bottom: .5rem">{{medicament.nom}}</p>
+         <p style="font-weight: normal;font-size: 13px;">L'utilisation des médicaments doit toujours être effectuée avec précaution et sous la supervision d'un professionnel de santé. Il est essentiel de suivre rigoureusement les doses prescrites et les instructions concernant la fréquence d'administration pour éviter tout risque de surdosage ou d'effets secondaires indésirables. Enfin, conservez les médicaments dans un endroit sûr, à l'abri de la chaleur et de l'humidité, et tenez-les hors de portée des enfants.</p>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div id="chart"></div>
+</div>
+<div class="row">
+<div class="cardd">
+ <div class="card">
+    <div id="chart2"></div>
+ </div>
+</div>
+<div class="cardd">
+<div class="card">
+    <div id="chart3"></div>
+</div>
+   </div>
+   <div class="cardd">
+    <div class="card" style="margin: .5rem 0 1rem">
+        <div >
+            <p style="font-weight: 500; color: #414244;">Médicament utilisé</p>
+            <div class="row">
+                <div class="col4">
+                    <label>Aujourd'hui</label>
+                    <p>{{ quantiteUtilisee }}</p>
+                </div>
+                <div class="col4">
+                    <label>Cette semaine</label>
+                    <p>{{ quantiteUtilisee2 }}</p>
+                </div>
+                <div class="col4">
+                    <label>Ce mois-ci</label>
+                    <p>{{ quantiteUtilisee3 }}</p> 
+                </div>
+            </div>
+       <div>
+        <p class="progress">{{ progress }}%</p>
+        <div class="progress-bar">
+            <div class="progress-fill" [style.width]="progress + '%'" style="background: linear-gradient(135deg, #ffc480, #ff763b) !important;"></div>
+          </div>
+       </div>
+          </div>
+    </div>
+    <div class="card" style="margin: .5rem 0 1rem">
+        <div >
+            <p style="font-weight: 500; color: #414244;">Médicament Inexistant</p>
+            <div class="row">
+                <div class="col4">
+                    <label>Aujourd'hui</label>
+                    <p>{{ notquantite }}</p>
+                </div>
+                <div class="col4">
+                    <label>Cette semaine</label>
+                    <p>{{ notquantite2 }}</p>
+                </div>
+                <div class="col4">
+                    <label>Ce mois-ci</label>
+                    <p>{{ notquantite3 }}</p> 
+                </div>
+            </div>
+       <div>
+        <p class="progress">{{ progress2 }}%</p>
+        <div class="progress-bar">
+            <div class="progress-fill" [style.width]="progress2 + '%'" style="background: linear-gradient(316deg, #fc5286, #fbaaa2) !important;"></div>
+          </div>
+       </div>
+          </div>
+    </div>
+    <div class="card" style="margin: .5rem 0 1rem">
+        <div >
+            <p style="font-weight: 500; color: #414244;">Médicament restant</p>
+            <div class="row">
+                <div class="col4">
+                    <label>Aujourd'hui</label>
+                    <p>{{ notquantite4 }}</p>
+                </div>
+                <div class="col4">
+                    <label>Cette semaine</label>
+                    <p>{{ notquantite5 }}</p>
+                </div>
+                <div class="col4">
+                    <label>Ce mois-ci</label>
+                    <p>{{ notquantite6 }}</p> 
+                </div>
+            </div>
+       <div>
+        <p class="progress">{{ progress3 }}%</p>
+        <div class="progress-bar">
+            <div class="progress-fill" [style.width]="progress3 + '%'" style="background: linear-gradient(45deg, #72c2ff, #86f0ff) !important;"></div>
+          </div>
+       </div>
+          </div>
+    </div>
+       </div>
+</div>
+<div class="row">
+    <div class="card2" *ngIf="utilisations && utilisations.length > 0">
+        <div class="card">
+            <div class="table-responsive">
+            <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nom du Médicament</th>
+                    <th>Quantité Utilisée</th>
+                    <th>Date d'Utilisation</th>
+                    <th>Nom du Patient</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let utilisation of utilisations">
+                    <td>{{ utilisation.id }}</td>
+                    <td>{{ utilisation.medicament.nom }}</td>
+                    <td>{{ utilisation.quantiteUtilisee }}</td>
+                    <td>{{ utilisation.utilisationDate | date:'dd/MM/yyyy' }}</td>
+                    <td>{{ utilisation.pation.nom }}</td>
+                  </tr>
+                </tbody>
+              </table>
+        </div>
+        </div>
+    </div>
+</div>
+</div>

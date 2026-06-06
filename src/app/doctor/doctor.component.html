@@ -1,0 +1,113 @@
+<div class="navbar-active">
+    <div class="botttonmenu">
+        <button (click)="toggleSidebar()" style="background: transparent; border: none;">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </div>
+    <div class="hedernav2">
+        <div class="botttonmenu2">
+            <button (click)="toggleSidebar()"> 
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+        <div class="imageheader"  >
+            <img src="../../assets/images/bg23-l.jpg" alt="Image d'en-tête">
+        </div>
+    </div>
+    <div class="hedernav" *ngIf="HomeInfo">
+        <div class="imageheader">
+            <img [src]="HomeInfo.image" alt="Image d'en-tête">
+        </div>
+    </div>
+    
+    <div class="doctorname" *ngIf="userInfo">
+        <div class="doc">
+            <h1>Dr. {{ userInfo.username }}</h1>
+            <img [src]="userInfo.image" alt="{{ userInfo.username }}" class="user-image" />
+        </div>
+    </div>
+</div>
+
+<div class="dropdown-menu" *ngIf="showDropdown && userInfo">
+    <h1>Dr. {{ userInfo.username }}</h1>
+    <img [src]="userInfo.image" alt="{{ userInfo.username }}" class="user-image" />
+</div>
+
+<div class="sidebar2" [ngClass]="{'open': isSidebarOpen}">
+    <div class="scroll-container">
+        <div class="userpanel" *ngIf="userInfo">
+            <div class="image">
+                <img [src]="userInfo.image" alt="{{ userInfo.username }}" />
+                {{ userInfo.username }}
+                <p>Docteur</p>
+            </div>
+        </div>
+   
+        <div class="sidebar-menu">
+            <ul class="list" *ngIf="userInfo">
+                <li class="title">
+                    Menu
+                </li>
+                <li>
+                    <a [routerLink]="['/DoctorHome', userInfo.id]" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }"><i class="fas fa-clinic-medical"></i> Pharmacie</a>
+                </li>
+                <li>
+                    <a [routerLink]="['/allpation', userInfo.id]" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }"><i class="fa-regular fa-calendar-check"></i> Rendez-vous</a>
+                </li>
+                <li>
+                    <a [routerLink]="['/pations', userInfo.id]" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }"><i class="fas fa-user-injured"></i> Patients</a>
+                </li>
+                <li>
+                    <a [routerLink]="['/allMedicin', userInfo.id]" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }" (click)="toggleNewItem()"><i class="fa-solid fa-capsules"></i> Médicaments</a>
+                </li>
+                <li *ngIf="showNewItem">
+                    <a [routerLink]="['/addMedicin', userInfo.id]" routerLinkActive="active">
+                        <i class="fa-solid fa-plus"></i> Ajouter un médicament
+                    </a>
+                </li>
+                <li class="title">
+                    Accueil
+                </li>
+                <li>
+                    <a [routerLink]="['/calender', userInfo.id]" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }"><i class="fa-solid fa-house"></i> Accueil</a>
+                </li>
+                <li>
+                    <a [routerLink]="['/calendrier', userInfo.id]" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }"><i class="fa-regular fa-calendar-check"></i> Calendrier</a>
+                </li>
+                <li>
+                    <a [routerLink]="['/hommeassistant', userInfo.id]" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }" (click)="toggleNewItem()">
+                        <i class="fa-solid fa-users"></i> Personnel
+                    </a>
+                </li>
+                <li *ngIf="showNewItem">
+                    <a [routerLink]="['/addpersonnel', userInfo.id]" routerLinkActive="active" 
+                        [routerLinkActiveOptions]="{ exact: true }">
+                        Ajouter une pharmacie
+                    </a>
+                </li>
+                <li *ngIf="showNewItem">
+                    <a [routerLink]="['/addAssistant', userInfo.id]" routerLinkActive="active" 
+                        [routerLinkActiveOptions]="{ exact: true }">
+                        Ajouter un assistant
+                    </a>
+                </li>
+                <li>
+                    <a [routerLink]="['/parametre', userInfo.id]" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }"><i class="fa-solid fa-gear"></i> Paramètres</a>
+                </li>
+                <li>
+                    <a [routerLink]="['/']" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }"><i class="fa-solid fa-arrow-right-from-bracket"></i> log out</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<app-doctorbody></app-doctorbody> 

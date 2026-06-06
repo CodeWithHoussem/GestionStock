@@ -1,0 +1,26 @@
+.card{
+    padding: 15px;
+    width: auto;
+}
+input{
+    margin-bottom: 20px;
+}
+th{
+    background-color: #fff;
+}
+th:hover{
+    background-color: #fff;
+}
+td:hover{
+    background-color: #fff;
+}
+td:hover th{
+    background-color: #fff;
+}
+.sub{
+    cursor: pointer;
+    border-radius: 20px;
+    background-color: blue;
+    margin-right: 10px;
+    width: 151px;
+}

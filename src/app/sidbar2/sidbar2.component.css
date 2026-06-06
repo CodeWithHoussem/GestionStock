@@ -1,0 +1,27 @@
+@media (min-width: 599px) and (max-width: 992px) {
+    .a2 {
+        width: 200px;
+        position: relative;
+    }
+    
+    .scroll-container.hidden {
+        display: none;
+    }
+    
+    .menu-toggle {
+        display: block; /* Afficher le bouton */
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background-color: #545a6d;
+        color: white;
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+    }
+}
+    @media (min-width: 992px) {
+        .a2 {
+            display: none;
+        }
+    }

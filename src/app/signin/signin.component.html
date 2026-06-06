@@ -1,0 +1,45 @@
+<div class="home1">
+  <div class="home2">
+     <div class="form">
+         <div class="form2" *ngFor="let homeDto of displayedHome">
+             <img [src]="homeDto.image" alt="{{ homeDto.name }}" class="img1" >
+             <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                 <h2>Connectez-vous à votre compte</h2>
+               
+                 <div style="margin-bottom: 20px;">
+                     <input type="text" id="username" formControlName="username" placeholder="Nom d'utilisateur" data-aos="fade-up">
+                     <div *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched" style="text-align: justify;">
+                         <span *ngIf="loginForm.get('username')?.errors?.['required']" class="error-message">Nom d'utilisateur requis.</span>
+                     </div>
+                 </div>
+               
+                 <div style="margin-bottom: 20px;">
+                     <input type="password" id="password" formControlName="password" placeholder="Mot de passe" data-aos="fade-up" data-aos-duration="1000">
+                     <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" style="text-align: justify;">
+                         <span *ngIf="loginForm.get('password')?.errors?.['required']" class="error-message">Mot de passe requis.</span>
+                     </div>
+                 </div>
+               
+                 <div class="pass" data-aos="fade-up" data-aos-duration="2000">
+                     <div style="display: flex; align-items: normal;" class="check">
+                         <input type="checkbox" id="keep-logged-in" class="checkbox">
+                         <label for="keep-logged-in">Rester connecté</label>
+                     </div>
+                     <div>
+                         <a href="/forgetpassword">Mot de passe oublié ?</a>
+                     </div>
+                 </div>
+               
+                 <button type="submit" [disabled]="loginForm.invalid" data-aos="fade-up" data-aos-duration="2000">Connexion</button>
+                 
+                 <div *ngIf="loginFailed" class="error-message" style="color: red;text-align: justify;" data-aos="fade-up" data-aos-duration="3000">
+                     Identifiant ou mot de passe incorrect.
+                 </div>
+               
+                 <p data-aos="fade-up" data-aos-duration="3000">Vous n'avez pas de compte ? <a routerLink="/signup">Inscrivez-vous ici</a></p>
+             </form>
+         </div>
+     </div>
+  </div>
+ </div>
+ 

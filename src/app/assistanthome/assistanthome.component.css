@@ -1,0 +1,118 @@
+.boxcontainre{
+    border-radius: 5px;
+    color: #fff;
+    box-shadow: 0 1px 2.94px .06px #041a3729;
+    border: none;
+    margin: 8px 0 25px;
+    transition: all .3s ease-in-out;
+}
+.infobox{
+    padding: 25px;
+}
+.infobox p{
+    margin: 0 0 .75em;
+    color: #fff;
+    font-weight: 500 !important;
+    font-family: roboto,sans-serif;
+}
+.infobox i{
+    font-size: 23px;
+}
+.infobox span{
+    float: right;
+    font-size: 30px;
+}
+.ddd{
+    flex: 0 0 auto;
+    width: 33.33333333%;
+    margin-bottom: 24px;
+}
+.chart {
+    width: 100%;
+    height: 350px; /* Default height for the chart */
+  }
+li{
+    justify-content: space-between;
+}
+.card3{
+    background: #fff;
+    min-height: 50px;
+    position: relative;
+    border: 1px solid #f2f4f9;
+    border-radius: 10px;
+    box-shadow: 0 0 10px 0 rgba(183, 192, 206, .2); 
+}
+.ulusermed{
+    width: 99%;
+    max-width: 100%;
+    border: solid 1px #ccc;
+    min-height: 60px;
+    display: block;
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    padding: 0;
+}
+.ulusermed li{
+    padding: 10px;
+    border-bottom: solid 1px #ccc;
+    color: #000000de;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    box-sizing: border-box;
+    cursor: move;
+    background: #fff;
+    font-size: 14px;
+}
+.scroll-container {
+    height: 337px;
+    overflow-y: auto;
+    padding: 15px;
+}
+@media (min-width: 992px) {
+
+    .box{
+        flex: 0 1 calc(25% - var(--bs-gutter-x));
+    }
+    .card {
+        flex: 0 0 auto; /* L'élément ne grandit ni ne se réduit */
+        width: 63.666667%;
+      }
+      .ddd{
+        flex: 0 0 auto;
+        width: 29.333333%;
+      }
+      .card3{
+        flex: 0 1 calc(32% - var(--bs-gutter-x));
+        margin-bottom:  24px;
+      }
+}
+@media (min-width: 599px) and (max-width: 992px) {
+    .box {
+        flex: 0 1 calc(50% - var(--bs-gutter-x)); /* Sur les écrans moyens, chaque bloc occupe 50% */
+    }
+    .card3 {
+        flex: 1 1 30%;
+        margin: 0px 17px;
+        margin-bottom:  24px;
+      
+    }
+}
+    @media (max-width: 600px) {
+        .box {
+            flex: 0 1 calc(100% - var(--bs-gutter-x)); /* Sur les petits écrans, chaque bloc occupe 100% */
+        }
+        .card3 {
+            flex: 0 1 calc(100% - var(--bs-gutter-x)); 
+            margin-bottom:  24px;        
+        }         
+}
+@media (max-width: 1115px) {
+    .ddd {
+        flex: 0 1 calc(100% - var(--bs-gutter-x));
+      }  
+      .card{
+        flex: 0 1 calc(100% - var(--bs-gutter-x));
+      }
+}

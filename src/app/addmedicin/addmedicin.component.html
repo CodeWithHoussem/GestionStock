@@ -1,0 +1,54 @@
+<app-doctor></app-doctor>
+<div class="home">
+  <div class="hometitle">
+    <h4 class="titlecomp">add Medicin</h4>
+    <img src="../../assets/images/home.svg" alt="" style="width: 18px;height: 18px;padding: 0px 2px;" class="image">
+    <p class="hometitleP">Medicin</p>
+  </div>
+  <div class="card">
+    <div class="header" style="height: 43px;">
+      <h2>Medicin Information </h2>
+    </div>
+    <form (ngSubmit)="saveMedicament()" #medicamentForm="ngForm">
+      <div class="form-group">
+        <label for="nom">Nom du Médicament</label><br><br>
+        <input type="text" id="nom" class="form-control" [(ngModel)]="medicament.nom" name="nom" required
+          #nom="ngModel" />
+        <div *ngIf="nom.invalid && nom.touched" class="text-danger">
+          Le nom est requis.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="quentiter" style="margin-bottom: 10px;">Quantité</label><br>
+        <input type="number" id="quentiter" class="form-control" [(ngModel)]="medicament.quentiter" name="quentiter"
+          required #quentiter="ngModel" />
+        <div *ngIf="quentiter.invalid && quentiter.touched" class="text-danger">
+          La quantité est requise.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="type">Type</label>
+        <input type="text" id="type" class="form-control" [(ngModel)]="medicament.type" name="type" required
+          #type="ngModel" />
+        <div *ngIf="type.invalid && type.touched" class="text-danger">
+          Le type est requis.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="prix">Prix</label><br>
+        <input type="number" id="prix" class="form-control" [(ngModel)]="medicament.prix" name="prix" required
+          #prix="ngModel" />
+        <div *ngIf="prix.invalid && prix.touched" class="text-danger">
+          Le prix est requis.
+        </div>
+      </div>
+      <button class="sub" type="submit" [disabled]="medicamentForm.invalid">
+        Enregistrer
+      </button>
+    </form>
+
+    <div *ngIf="medicamentForm.submitted && medicamentForm.valid" class="alert alert-success mt-3">
+      Médicament soumis avec succès !
+    </div>
+  </div>
+</div>

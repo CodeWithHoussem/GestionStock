@@ -1,0 +1,49 @@
+<app-doctor></app-doctor>
+<div class="home">            
+    <div class="hometitle">
+        <h4 class="titlecomp">Add pharmacian</h4>
+        <img src="../../assets/images/home.svg" alt="" style="width: 18px;height: 18px;padding: 0px 2px;" class="image">
+        <p class="hometitleP">pharmacian</p>
+    </div>         
+                
+          <div class="card">
+            <div class="header" style="height: 43px;">
+                <h2>add pharmacian </h2>
+            </div>
+            <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+                        <div style="margin-bottom: 20px;">
+    
+                            <input type="text" class="form-control" formControlName="username" placeholder="Full Name"  data-aos="fade-up">
+                            <div *ngIf="f['username'].invalid && f['username'].touched" style="text-align: justify;">
+                              <span *ngIf="f['username'].errors?.['required']" class="error-message">Username required.</span>
+                              <span *ngIf="f['username'].errors?.['forbiddenCharacters']" class="error-message">Prohibited characters in the username.</span>
+                            </div>
+                        
+    
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <input type="email" class="form-control" formControlName="email" placeholder="Email " data-aos="fade-up" data-aos-duration="1000">
+                            <div *ngIf="f['email'].invalid && f['email'].touched" style="text-align: justify;">
+                                <span *ngIf="f['email'].errors?.['required']" class="error-message">Email required.</span>
+                                <span *ngIf="f['email'].errors?.['email']" class="error-message">Invalid email.</span>
+                            </div>
+    
+                        </div>
+                        <div class="form-group" style="margin-bottom: 20px;">
+    
+                            <input type="password" class="form-control" formControlName="password" placeholder="Password" data-aos="fade-up" data-aos-duration="1500">
+                            <div *ngIf="f['password'].invalid && f['password'].touched" style="text-align: justify;">
+                              <span *ngIf="f['password'].errors?.['required']" class="error-message">Password required.</span>
+                              <span *ngIf="f['password'].errors?.['minlength']" class="error-message">The password must contain at least 6 characters.</span><br>
+                              <span *ngIf="f['password'].errors?.['forbiddenCharacters']" class="error-message">Prohibited characters in the password.</span>
+                            </div>
+                        </div>
+                        <button type="submit" class="sub" [disabled]="loading" data-aos="fade-up" data-aos-duration="2500">Signup</button>
+                       
+                    </form>
+                    <div *ngIf="message" class="mt-3">
+                        <p>{{ message }}</p>
+                    </div>
+    
+          </div>                    
+</div>

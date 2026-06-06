@@ -1,0 +1,47 @@
+<app-pharmacy></app-pharmacy>
+<div class="home" *ngIf="userInfo && rendevaux">
+    <div class="hometitle">
+        <h4 class="titlecomp">All Appointments</h4>
+        <img src="../../assets/images/home.svg" alt="" style="width: 18px;height: 18px;padding: 0px 2px;" class="image">
+        <p class="hometitleP">All Appointments</p>
+        <p class="hometitleP"> Appointment</p>
+    </div>
+    <div *ngIf="rendevaux">
+
+        <div class="row">
+            <div class="card">
+                <div class="row">
+                    <div class="imag">
+                        <div class="image">
+                            <img src="../../assets/images/dfb8770ebc590a2eaeb851c87597dfc7.png" alt=""
+                                class="user-image" />
+
+                        </div>
+                    </div>
+                    <div class="ptioncom">
+                        <p class="p">{{rendevaux.pation.nom}}</p>
+                        <p>{{ rendevaux.addedDate | date: 'dd/MM/yyyy' }}</p>
+                        <p style="font-weight: bolder">Message :</p>
+                        <p>{{rendevaux.commentaire}}</p>
+
+                    </div>
+                    <div class="userinformation">
+                        <div>
+                            <i class="fa-solid fa-bed-pulse"></i> {{ rendevaux.pation.nom }}
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-genderless"></i>{{ rendevaux.pation.sex }}
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-location-dot"></i>Shanti Nagar Bldg No B 4
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-phone"></i>{{ rendevaux.pation.portable }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+</div>

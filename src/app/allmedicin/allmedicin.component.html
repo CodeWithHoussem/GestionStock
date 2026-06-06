@@ -1,0 +1,105 @@
+<app-doctor></app-doctor>
+<div class="home">
+    <div class="hometitle">
+        <h4 class="titlecomp">Tous les Médicaments</h4>
+        <img src="../../assets/images/home.svg" alt="" style="width: 18px;height: 18px;padding: 0px 2px;" class="image">
+        <p class="hometitleP">Médicaments</p>
+    </div>
+
+    <div class="materialTableHeader">
+        <div class="left">
+            <h2>Médicaments</h2>
+        </div>
+        <div style="position: relative;" class="right">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input [(ngModel)]="searchTerm" (input)="search()" placeholder="Nom du médicament" class="pation">
+        </div>
+    </div>
+    <div class="row">
+        <div class="card">
+
+            <div class="table-responsive" *ngIf="userInfo">
+                <table *ngIf="medicinList.length > 0">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Type</th>
+                        <th>Quantité</th>
+                        <th>Prix</th>
+                        <th>Date Ajoutée</th>
+                        <th>Modifier</th>
+                        <th>Détail</th>
+                    </tr>
+                    <tr
+                        *ngFor="let medicament of medicinList.slice(currentPage * pageSize, (currentPage + 1) * pageSize)">
+                        <td>{{ medicament.id }}</td>
+                        <td>{{ medicament.nom }}</td>
+                        <td>{{ medicament.type }}</td>
+                        <td>{{ medicament.quentiter }}</td>
+                        <td>{{ medicament.prix }}</td>
+                        <td>{{ medicament.addedDate | date:'dd/MM/yyyy' }}</td>
+                        <td>
+                            <button class="detbut" (click)="openModal(medicament)">
+                                Modifier
+                            </button>
+                        </td>
+                        <td><button class="detbut" [routerLink]="['/doctor', userInfo.id, 'medicin', medicament.id]">Détail</button></td>
+                    </tr>
+                </table>
+
+                <p *ngIf="medicinList.length === 0">Aucun médicament trouvé.</p>
+            </div>
+            <div class="pagination">
+                <label for="pageSize" style="font-size: 12px;">Taille de la page :</label>
+                <select id="pageSize" [(ngModel)]="pageSize" (change)="getMedicin()" class="number">
+                    <option value="2">2</option>
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                </select>
+                <p style="margin: 0;font-size: 12px;">{{ getDisplayedRange() }}</p>
+                <button (click)="previousPage()" [disabled]="currentPage === 0" class="b1"><i
+                        class="fa-solid fa-arrow-left" style="font-size: 13px;color: black;"></i></button>
+                <button (click)="nextPage()" [disabled]="currentPage === totalPages - 1" class="b1"><i
+                        class="fa-solid fa-arrow-right" style="font-size: 13px;color: black;"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" [ngClass]="{'show': isModalOpen}" *ngIf="selectedMedicament" (click)="closeModalOnOutsideClick($event)">
+        <form (ngSubmit)="modifierMedicin(selectedMedicament.id)">
+            <div class="modal-content" (click)="$event.stopPropagation()">
+                <div class="modalheader">
+                    <h2>Détails du Médicament</h2>
+                </div>
+                <div style="padding: 20px 24px 20px 24px;">
+                    <div style="margin: 1.5rem;">
+                       <div class="row">
+                        <div class="blockinput">
+                            <label for="nom">Nom :</label><br>
+                            <input type="text" id="nom" [(ngModel)]="selectedMedicament.nom" name="nom" required />
+                        </div>
+                        <div class="blockinput">
+                            <label for="Quantité">Quantité :</label><br>
+                            <input type="number" id="Quantité" [(ngModel)]="selectedMedicament.quentiter" name="quentiter" required />
+                        </div>
+                       </div>
+                        <div class="row">
+                            <div class="blockinput">
+                                <label for="type">Type :</label><br>
+                                <input type="text" id="type" [(ngModel)]="selectedMedicament.type" name="type" required /> 
+                            </div>
+                            <div class="blockinput">
+                                <label for="prix">Prix :</label><br>  
+                                <input type="number" id="prix" [(ngModel)]="selectedMedicament.prix" name="prix" required /> 
+                            </div>
+                        </div>
+                       <div style="display: flex;flex-wrap: wrap;">
+                        <button type="submit" class="sub">Mettre à jour</button>
+                        <button class="sub" (click)="closeModal()" style="background-color: red;">Fermer</button>
+                       </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

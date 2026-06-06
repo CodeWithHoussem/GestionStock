@@ -1,0 +1,362 @@
+.navbar-active {
+  background-color: #fff;
+  box-shadow: 3px 0 10px #b7c0ce33;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hedernav {
+  padding: 8px;
+  background-color: #1a202e;
+  box-sizing: border-box;
+}
+
+.imageheader {
+  padding: 6px 25px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.imageheader img {
+  width: 100%;
+  height: 27px;
+}
+
+.doctorname {
+  padding: 8px;
+  margin-left: 16px;
+}
+
+.doc {
+  display: flex;
+  align-items: center;
+}
+
+.user-image {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-left: 10px;
+}
+
+h1 {
+  font-family: roboto, sans-serif;
+  font-weight: 500;
+  font-family: roboto, sans-serif;
+  margin: 0;
+  color: #484c72;
+  font-size: 14px;
+}
+
+@media (min-width: 992px) {
+  .hedernav {
+    width: 258px;
+
+  }
+
+  .botttonmenu {
+    display: none;
+  }
+
+  span {
+    display: none;
+  }
+
+  .dropdown-menu {
+    display: none;
+  }
+
+  .hedernav2 {
+    display: none;
+  }
+  .botttonmenu2{
+    display: none;
+     }
+    .sidebar2 {
+        display: none;
+     }
+     .navbar-active{
+      position: fixed;
+      width: 100%;
+      z-index: 2;
+     } 
+}
+@media (min-width: 599px) and (max-width: 992px) {
+  .hedernav2 {
+    display: flex;
+    background-color: #1a202e;
+    padding: 8px;
+    width: 260px;
+    align-items: center;
+  }
+  .hedernav{
+    display: none;
+  }
+  .botttonmenu {
+    display: none;
+  }
+  .navbar-active .bottonmenu{
+    display: none;
+  }
+  .bottonmenu span{
+    display: none;
+     }
+     .dropdown-menu{
+      display: none;
+     }
+     .botttonmenu2 span{
+      color: #fff;
+     }
+     .sidebar3{
+      display: none;
+     }
+     .sidebar2{
+      z-index: 2;
+      background: #fff;
+      top: 62px;
+     }
+     .navbar-active{
+      position: fixed;
+      width: 100%;
+      z-index: 2;
+     }
+}
+@media (max-width: 500px) {
+  .navbar-active {
+    background-color: #2c303b;
+    position: fixed;
+    width: 100%;
+    z-index: 2;
+
+  }
+
+  .hedernav {
+    width: 200px;
+  }
+
+  .doc {
+    display: none;
+  }
+
+  .doctorname {
+    display: none;
+  }
+
+  .hedernav {
+    background-color: transparent;
+  }
+
+  .botttonmenu {
+    margin-right: 10px;
+    padding-left: 8px;
+  }
+
+  span {
+    font-size: 24px;
+    margin-right: 10px;
+    color: #fff;
+  }
+
+  .dropdown-menu {
+    padding: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .hedernav2 {
+    display: none;
+  }
+  .botttonmenu2{
+ display: none;
+  }
+  .sidebar2{
+    z-index: 2;
+    top: 62px;
+   }
+ 
+}
+.sidebar2 {
+  width: 0;
+  height: 100%;
+  position: fixed;
+  left: 0;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+}
+
+.sidebar2.open {
+  width: 266px;
+  padding: 0px 5px;
+  height: 100%;
+  background-color: #fff;
+}
+
+.sidebar2 a {
+  padding: 10px 15px;
+  text-decoration: none;
+  font-size: 25px;
+  color: white;
+  display: block;
+  transition: 0.3s;
+}
+.userpanel {
+  padding: 25px 0 10px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.userpanel .image{
+  width: 35%;
+  max-width: 75px;
+  margin: 0 auto;
+}
+.image img{
+  border-radius: 15%;
+  background: #fff;
+  position: inherit;
+  padding: 2px;
+  box-shadow: 0 5px 25px #0003;
+}
+.image p{
+  font-size: 11px;
+  color: #000;
+}
+.sidebar-menu .list li a {
+  color: #000;
+  position: relative;
+  font-size: 14px;
+  display: block;
+  overflow: hidden;
+  line-height: 2rem;
+  cursor: pointer;
+  padding: 9px;
+  margin: 8px 13px 0;
+  border-radius: .5rem;
+  font-family: roboto, sans-serif;
+  text-decoration: none;
+
+
+}
+
+.sidebar-menu .list li a i {
+  display: inline-block;
+  min-width: 1.75rem;
+  padding-bottom: 0.125em;
+  font-size: 1.25rem;
+  line-height: 1.40625rem;
+  vertical-align: middle;
+  color: #7f8387;
+  transition: all .4s;
+}
+
+.sidebar-menu ul li a:hover,
+.sidebar-menu ul li a:hover i {
+  background-color: #f0f3fb;
+}
+
+.sidebar-menu ul li a.active {
+  color: black;
+  background-color: #f0f3fb;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+}
+
+.title {
+  font-size: 12px;
+  margin: 45px 0 5px 28px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #000;
+  font-family: roboto,sans-serif;
+  padding: 0;
+}
+
+li {
+  
+  color: #7f8387;
+  font-size: 13px;
+  transition: all .4s;
+  font-family: "Poppins", sans-serif;
+}
+.scroll-container {
+  height: 169%;
+  /* Hauteur fixe pour le conteneur */
+  overflow-y: auto;
+  height: 100vh; 
+  max-height: 100vh; /* Empêche le dépassement de la hauteur de la fenêtre */
+  overflow-y: auto; 
+}
+@media (max-width: 768px) {
+  .scroll-container {
+    height: 90vh; /* Ajuste la hauteur pour les petits écrans */
+  }
+}
+
+@media (max-width: 480px) {
+  .scroll-container {
+    height: 85vh; /* Ajuste davantage pour les très petits écrans */
+  }
+}
+.scroll-container::-webkit-scrollbar {
+  width: 4px;
+  /* Largeur de la barre de défilement */
+  height: 2px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background-color: #888;
+  /* Couleur de fond du bouton de défilement */
+  border-radius: 10px;
+  /* Bordure arrondie du bouton de défilement */
+}
+
+
+.scroll-container::-moz-scrollbar {
+  width: 4px;
+  height: 10px;
+}
+
+.scroll-container::-moz-scrollbar-thumb {
+  background-color: rgb(0 0 0 / 20%);
+  /* Couleur de fond du bouton de défilement */
+  border-radius: 10px;
+  /* Bordure arrondie du bouton de défilement */
+}
+.botttonmenu2 button{
+  background: transparent;
+  border: none;
+}
+.sidebar3 {
+  width: 0;
+  height: 100%;
+  position: fixed;
+  top: 61;
+  left: 0;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+}
+
+.sidebar3.open {
+  width: 266px;
+  padding: 0px 5px;
+  height: 610px;
+}
+
+.sidebar2 a {
+  padding: 10px 15px;
+  text-decoration: none;
+  font-size: 25px;
+  color: white;
+  display: block;
+  transition: 0.3s;
+}
+
+

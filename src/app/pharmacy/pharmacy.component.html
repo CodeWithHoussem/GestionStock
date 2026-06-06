@@ -1,0 +1,80 @@
+<div class="navbar-active">
+    <div class="botttonmenu">
+        <button (click)="toggleSidebar()" style="background: transparent; border: none;">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </div>
+    <div class="hedernav2">
+        <div class="botttonmenu2">
+            <button (click)="toggleSidebar()"> 
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+        <div class="imageheader">
+            <img src="../../assets/images/bg23-l.jpg" alt="Image d'en-tête">
+        </div>
+    </div>
+    <div class="hedernav">
+        <div class="imageheader">
+            <img src="../../assets/images/bg23-l.jpg" alt="Image d'en-tête">
+        </div>
+    </div>
+    
+    <div class="doctorname" *ngIf="userInfo">
+        <div class="doc">
+            <h1>Dr. {{ userInfo.username }}</h1>
+            <img [src]="userInfo.image" alt="{{ userInfo.username }}" class="user-image" />
+        </div>
+    </div>
+</div>
+
+<div class="dropdown-menu" *ngIf="showDropdown && userInfo">
+    <h1>Dr. {{ userInfo.username }}</h1>
+    <img [src]="userInfo.image" alt="{{ userInfo.username }}" class="user-image" />
+</div>
+
+<div class="sidebar2" [ngClass]="{'open': isSidebarOpen}">
+    <div class="scroll-container">
+        <div class="userpanel" *ngIf="userInfo">
+            <div class="image">
+                <img [src]="userInfo.image" alt="{{ userInfo.username }}" />
+                {{ userInfo.username }}
+                <p>pharmacien</p>
+            </div>
+        </div>
+   
+        <div class="sidebar-menu">
+            <ul class="list" *ngIf="userInfo">
+                <li class="title">
+                    Menu
+                </li>
+                <li>
+                    <a [routerLink]="['/pharmacyHome', userInfo.id]" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }"><i class="fas fa-clinic-medical"></i> Pharmacie2</a>
+                </li>
+                <li>
+                    <a [routerLink]="['/rendevauxphrama', userInfo.id]" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }"><i class="fa-regular fa-calendar-check"></i> Rendez-vous</a>
+                </li>
+                <li>
+                    <a [routerLink]="['/pationpharma', userInfo.id]" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }"><i class="fas fa-user-injured"></i> Patients</a>
+                </li>
+                <li>
+                    <a [routerLink]="['/medicinpharma', userInfo.id]" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }" (click)="toggleNewItem()"><i class="fa-solid fa-capsules"></i> Médicaments</a>
+                </li>
+                               
+                <li>
+                    <a [routerLink]="['/parametre', userInfo.id]" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }"><i class="fa-solid fa-gear"></i> Paramètres</a>
+                </li>
+                <li>
+                    <a [routerLink]="['/']" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }"><i class="fa-solid fa-arrow-right-from-bracket"></i> log out</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<app-barmenu2></app-barmenu2> 

@@ -1,0 +1,441 @@
+/* You can add global styles to this file, and also import other style files */
+@import '~aos/dist/aos.css';
+
+:root {
+    --bs-gutter-x: 1.5rem; /* Espacement horizontal par défaut */
+    --bs-gutter-y: 0;   /* Espacement vertical par défaut */
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+p{
+    margin: 0;
+    font-size: 14px;
+    color: #212529;
+    margin-bottom: 10.5px;
+}
+.row {
+    display: flex; /* Utilise Flexbox pour la mise en page */
+    flex-wrap: wrap; /* Permet aux éléments de se répartir sur plusieurs lignes si nécessaire */
+    margin-top: calc(-1 * var(--bs-gutter-y, 0)); /* Corrige la valeur de la marge supérieure */
+    margin-right: calc(-0.5 * var(--bs-gutter-x, 1.5rem)); /* Assure une valeur par défaut si la variable n'est pas définie */
+    margin-left: calc(-0.5 * var(--bs-gutter-x, 1.5rem)); /* Assure une valeur par défaut si la variable n'est pas définie */
+    margin-bottom: 0; /* Pas de marge en bas */
+    justify-content: space-between; /* Assure un espacement uniforme entre les colonnes */
+}
+.row>* {
+
+    max-width: 100%;
+    padding-right: calc(var(--bs-gutter-x)* .5);
+    padding-left: calc(var(--bs-gutter-x)* .5);
+    margin-top: var(--bs-gutter-y);
+}
+.home {
+    background-color: #f0f3fb;
+    box-sizing: border-box;
+    height: auto; /* Pour que la hauteur prenne toute la fenêtre visible */
+    padding: 15px; /* Ajout d'un padding par défaut */
+
+}
+.hometitle {
+    margin-bottom: 20px;
+    display: flex;
+    font-size: 15px;
+    color: #555;
+}
+.titlecomp{
+    font-size: 20px;    
+    color: #444;
+    margin-bottom: -5px;
+    letter-spacing: 0rem;
+    font-family: roboto, sans-serif;
+    font-weight: 500;
+}
+.titlecomp:after {
+    content: "\f105";
+    font-family: "Font Awesome 5 Free";
+    font-size: 14px;
+    font-weight: 900;
+    padding: 0 5px;
+}
+.hometitleP{
+    font-size: 20px;
+    margin-bottom: -3px;
+    font-family: roboto, sans-serif;
+    font-size: 18px;  
+    font-weight: 300;
+}
+.hometitleP::before{
+    content: "\f105";
+    font-family: "Font Awesome 5 Free";
+    font-size: 14px;
+    font-weight: 900;
+    padding: 0 5px; 
+}
+.scroll-container {
+    height: 553px;
+    /* Hauteur fixe pour le conteneur */
+    overflow-y: auto;
+    /* Active la barre de défilement verticale si le contenu dépasse la hauteur */
+}
+
+.scroll-container::-webkit-scrollbar {
+    width: 4px;
+    /* Largeur de la barre de défilement */
+    height: 2px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+    background-color: #888;
+    /* Couleur de fond du bouton de défilement */
+    border-radius: 10px;
+    /* Bordure arrondie du bouton de défilement */
+}
+
+
+.scroll-container::-moz-scrollbar {
+    width: 4px;
+    height: 10px;
+}
+
+.scroll-container::-moz-scrollbar-thumb {
+    background-color: rgb(0 0 0 / 20%);
+    /* Couleur de fond du bouton de défilement */
+    border-radius: 10px;
+    /* Bordure arrondie du bouton de défilement */
+}
+.card{
+    background: #fff;
+    min-height: 50px;
+    position: relative;
+    margin: 0px 12px 24px 12px;
+    border: 1px solid #f2f4f9;
+    border-radius: 10px;
+    box-shadow: 0 0 10px 0 rgba(183, 192, 206, .2);
+    
+}
+
+.body{
+    font-size: 14px;
+    color: #555;
+}
+.header{
+    position: relative;
+    display: flex;
+    color: #555;
+    padding: 10px 15px;
+    line-height: 30px;
+}
+.header h2{
+    color: #5b626b;
+    font-size: 17px;
+    line-height: 28px;
+    padding-right: 10px;
+    margin: 0;
+}
+table{
+    border-collapse: collapse;
+    width: 100%;
+}
+thead{
+    background-color: #F5F5F5;
+    border-bottom: 1px solid #dee2e6;
+}
+th{
+    padding: 0 10px;
+    height: 50px;
+    vertical-align: middle;
+    background-color: #f5f5f5;
+    color: #666;
+    font-weight: 500;
+    border: none;
+    font-size: 14px;
+    font-family: roboto,sans-serif;
+}
+.table>tbody {
+    vertical-align: inherit;
+}
+tbody{
+    border-top: none;
+}
+tr{
+    border-bottom: 1px solid #dee2e6;   
+}
+td{
+    padding: 5px;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 14px;
+    font-family: roboto,sans-serif;
+    color: #000;
+}
+tr:hover{
+    background-color: rgba(0, 0, 0, 0.1);
+}
+.table-responsive {
+    overflow-x: auto; /* Enable horizontal scrolling */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+}
+ul{
+    list-style: none;
+    margin: 0;
+    padding: 12px;
+    line-height: 38px;
+    padding-left: 10px;
+    font-weight: 500;
+}
+li{
+    display: flex;
+    align-items: center;
+}
+.image img{
+    border-radius: 15%;
+    background: #fff;
+    position: inherit;
+    padding: 2px;
+    box-shadow: 0 5px 25px #0003;
+    width: 100%;
+    height: 75px;
+}
+input {
+    font-family: 'Arial', sans-serif;
+    font-size: 16px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background-color: transparent;
+    color: #333;
+  }
+  
+  /* When the input is focused */
+  input:focus {
+    border-color: #4A90E2; /* Change the border color on focus */
+    box-shadow: 0 0 5px rgba(74, 144, 226, 0.5); /* Add a blue shadow around the input */
+  }
+  
+
+  input:invalid {
+    border-color: #E74C3C; /* Red border for invalid inputs */
+    box-shadow: 0 0 5px rgba(231, 76, 60, 0.5); /* Red shadow for invalid inputs */
+  }
+  
+  /* Optional: Customize the placeholder text style */
+  input::placeholder {
+    color: #aaa;
+    font-style: italic;
+  }
+  textarea {
+    font-family: 'Arial', sans-serif;
+    font-size: 16px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    resize: vertical; /* Permet de redimensionner uniquement verticalement */
+    width: 98%;
+    height: 150px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background-color: transparent;
+    color: #333;
+  }
+  
+  /* Quand le textarea est focus */
+  textarea:focus {
+    border-color: #4A90E2; /* Change la couleur de la bordure au focus */
+    box-shadow: 0 0 5px rgba(74, 144, 226, 0.5); /* Ajoute une ombre bleue */
+  }
+  
+  /* Quand le textarea est invalide */
+  textarea:invalid {
+    border-color: #E74C3C; /* Bordure rouge pour les textes invalides */
+    box-shadow: 0 0 5px rgba(231, 76, 60, 0.5); /* Ombre rouge pour les textes invalides */
+  }
+  
+  /* Optionnel : Style du placeholder */
+  textarea::placeholder {
+    color: #aaa;
+    font-style: italic;
+  }
+  .materialTableHeader{
+    align-items: center;
+    border-color: #dae1f3;
+    background-color: #dae1f3;
+    display: flex;
+    flex-wrap: wrap;
+    text-align: center;
+    height: auto;
+    padding: 9px 25px;
+  }
+  select{
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100px; /* Largeur du champ de saisie */
+    transition: border-color 0.3s;
+  }
+  
+  /* Changer la couleur de la bordure au focus */
+ .select:focus {
+    border-color: #007bff; /* Couleur du focus */
+    outline: none; /* Enlève le contour par défaut */
+  }
+  select option{
+    background-color: #efedf1;
+    cursor: pointer;
+  }
+  .detbut{
+    padding: 10px;
+    border: 1px solid #74777f;
+    width: 100%;
+    color: #005cbb;
+    background-color: transparent;
+    border-radius: 9999px;
+    cursor: pointer;
+} 
+.materialTableHeader{
+    align-items: center;
+    border-color: #dae1f3;
+    background-color: #dae1f3;
+    display: flex;
+    flex-wrap: wrap;
+    text-align: center;
+    height: auto;
+    padding: 9px 25px;
+  }
+  .left h2{
+    font-size: 20px;
+    letter-spacing: 0rem;
+    font-size: Appointments;
+    margin: 0;
+    color: #5b626b;
+    margin-right: 15px;
+
+  }
+  .pation{
+    font-weight: 500;
+    color: #0000008a;
+    border-radius: 5px;
+    border: 0;
+    height: 27px;
+    padding: 8px 8px 8px 50px;
+    background: #fff;
+    position: relative;
+}
+.right i{
+    position: absolute;
+    z-index: 1;
+    top: 13px;
+    left: 18px;
+    font-size: 17px;
+    color: #0000008a;
+  }
+  .sub {
+    width: 91px;
+    height: 41px;
+    border-radius: 40px;
+    background-color: #005cbb;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+@media (min-width: 992px) {
+    .home {
+        position: relative;
+        left: 258px;
+        padding: 25px;
+        width: calc(100% - 258px); /* Utilisation de calc pour rendre la largeur responsive */
+        z-index: 1;
+        top: 60px;
+    }
+
+    .hometitle {
+        flex-grow: 1; 
+        width: auto; 
+    }
+}
+@media (min-width: 599px) and (max-width: 992px) {
+    .home {
+        top: 62px;
+        position: relative;
+        z-index: 1;
+    }
+    .titlecomp {
+        font-size: 18px;
+        margin-bottom: -4px;
+    }
+    p {
+        font-size: 16px;
+        margin-bottom: -2px;
+    }
+    p::before, .titlecomp:after {
+        font-size: 12px;
+    }
+}
+@media (max-width: 600px) {
+    .home {
+            top: 62px;
+            position: relative;
+            z-index: 1;
+    }
+    .hometitle {
+        flex-shrink: 0;
+        width: 100%;
+        max-width: 100%;
+        padding-right: calc(var(1.5rem)* .5);   
+        padding-left: calc(var(11.5rem)* .5);  
+        margin-top: 0;   
+        flex-wrap: wrap;
+    }
+}
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #e0e0e0;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    transition: width 0.5s ease;
+  }
+  .fam{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .fam i{
+    font-size: 14px;
+    height: 20px;
+    width: 20px;
+    line-height: 20px;
+}
+
+.female-background {
+  color: #6f42c1; 
+  background-color: #6f42c126; 
+  border: none;
+  padding: 5px 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  font-size: 13px;
+  width: 30px;
+  display: flex;
+  justify-content: center;
+  border-radius: 10px;
+}
+.default-background {
+  color: #198754; /* Couleur de texte par défaut */
+  background-color: #19875426; /* Couleur de fond par défaut */
+  border: none;
+  padding: 5px 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  font-size: 13px;
+  width: 30px;
+  display: flex;
+    justify-content: center;
+    border-radius: 10px;
+}
